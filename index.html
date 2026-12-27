@@ -1,894 +1,500 @@
-<!DOCTYPE html>
-<html class="staticrypt-html">
-    <head>
-        <meta charset="utf-8" />
-        <title>Protected Page</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-        <!-- do not cache this page -->
-        <meta http-equiv="cache-control" content="max-age=0" />
-        <meta http-equiv="cache-control" content="no-cache" />
-        <meta http-equiv="expires" content="0" />
-        <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
-        <meta http-equiv="pragma" content="no-cache" />
-
-        <style>
-            .staticrypt-hr {
-                margin-top: 20px;
-                margin-bottom: 20px;
-                border: 0;
-                border-top: 1px solid #eee;
-            }
-
-            .staticrypt-page {
-                width: 360px;
-                padding: 8% 0 0;
-                margin: auto;
-                box-sizing: border-box;
-            }
-
-            .staticrypt-form {
-                position: relative;
-                z-index: 1;
-                background: #ffffff;
-                max-width: 360px;
-                margin: 0 auto 100px;
-                padding: 45px;
-                text-align: center;
-                box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2), 0 5px 5px 0 rgba(0, 0, 0, 0.24);
-            }
-
-            .staticrypt-form input[type="password"],
-            input[type="text"] {
-                background: inherit;
-                border: 0;
-                box-sizing: border-box; /* This ensures padding is included in the total width */
-                font-size: 14px;
-                outline: 0;
-                padding: 15px 30px 15px 15px; /* Adjust the padding to ensure there is space for the icon */
-                width: 100%;
-            }
-
-            .staticrypt-password-container {
-                position: relative;
-                outline: 0;
-                background: #f2f2f2;
-                width: 100%;
-                border: 0;
-                margin: 0 0 15px;
-                box-sizing: border-box;
-            }
-
-            .staticrypt-toggle-password-visibility {
-                cursor: pointer;
-                height: 20px;
-                opacity: 60%;
-                padding: 13px;
-                position: absolute;
-                right: 0;
-                top: 50%;
-                transform: translateY(-50%);
-                width: 20px;
-            }
-
-            .staticrypt-form .staticrypt-decrypt-button {
-                text-transform: uppercase;
-                outline: 0;
-                background: #4CAF50;
-                width: 100%;
-                border: 0;
-                padding: 15px;
-                color: #ffffff;
-                font-size: 14px;
-                cursor: pointer;
-            }
-
-            .staticrypt-form .staticrypt-decrypt-button:hover,
-            .staticrypt-form .staticrypt-decrypt-button:active,
-            .staticrypt-form .staticrypt-decrypt-button:focus {
-                background: #4CAF50;
-                filter: brightness(92%);
-            }
-
-            .staticrypt-html {
-                height: 100%;
-            }
-
-            .staticrypt-body {
-                height: 100%;
-                margin: 0;
-            }
-
-            .staticrypt-content {
-                height: 100%;
-                margin-bottom: 1em;
-                background: #76B852;
-                font-family: "Arial", sans-serif;
-                -webkit-font-smoothing: antialiased;
-                -moz-osx-font-smoothing: grayscale;
-            }
-
-            .staticrypt-instructions {
-                margin-top: -1em;
-                margin-bottom: 1em;
-            }
-
-            .staticrypt-title {
-                font-size: 1.5em;
-            }
-
-            label.staticrypt-remember {
-                display: flex;
-                align-items: center;
-                margin-bottom: 1em;
-            }
-
-            .staticrypt-remember input[type="checkbox"] {
-                transform: scale(1.5);
-                margin-right: 1em;
-            }
-
-            .hidden {
-                display: none !important;
-            }
-
-            .staticrypt-spinner-container {
-                height: 100%;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            .staticrypt-spinner {
-                display: inline-block;
-                width: 2rem;
-                height: 2rem;
-                vertical-align: text-bottom;
-                border: 0.25em solid gray;
-                border-right-color: transparent;
-                border-radius: 50%;
-                -webkit-animation: spinner-border 0.75s linear infinite;
-                animation: spinner-border 0.75s linear infinite;
-                animation-duration: 0.75s;
-                animation-timing-function: linear;
-                animation-delay: 0s;
-                animation-iteration-count: infinite;
-                animation-direction: normal;
-                animation-fill-mode: none;
-                animation-play-state: running;
-                animation-name: spinner-border;
-            }
-
-            @keyframes spinner-border {
-                100% {
-                    transform: rotate(360deg);
-                }
-            }
-
-            @media screen and (-webkit-min-device-pixel-ratio: 0) {
-                .staticrypt-form input[type="password"],
-                input[type="text"] {
-                    font-size: 16px;
-                }
-            }
-        </style>
-    </head>
-
-    <body class="staticrypt-body">
-        <div id="staticrypt_loading" class="staticrypt-spinner-container">
-            <div class="staticrypt-spinner"></div>
-        </div>
-
-        <div id="staticrypt_content" class="staticrypt-content hidden">
-            <div class="staticrypt-page">
-                <div class="staticrypt-form">
-                    <div class="staticrypt-instructions">
-                        <p class="staticrypt-title">Protected Page</p>
-                        <p></p>
-                    </div>
-
-                    <hr class="staticrypt-hr" />
-
-                    <form id="staticrypt-form" action="#" method="post">
-                        <div class="staticrypt-password-container">
-                            <input
-                                id="staticrypt-password"
-                                type="password"
-                                name="password"
-                                placeholder="Password"
-                                autofocus
-                            />
-
-                            <img
-                                class="staticrypt-toggle-password-visibility"
-                                alt="template_toggle_show"
-                                title="template_toggle_show"
-                                src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNTEyIj48IS0tIUZvbnQgQXdlc29tZSBGcmVlIDYuNS4yIGJ5IEBmb250YXdlc29tZSAtIGh0dHBzOi8vZm9udGF3ZXNvbWUuY29tIExpY2Vuc2UgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbS9saWNlbnNlL2ZyZWUgQ29weXJpZ2h0IDIwMjQgRm9udGljb25zLCBJbmMuLS0+PHBhdGggZD0iTTM4LjggNS4xQzI4LjQtMy4xIDEzLjMtMS4yIDUuMSA5LjJTLTEuMiAzNC43IDkuMiA0Mi45bDU5MiA0NjRjMTAuNCA4LjIgMjUuNSA2LjMgMzMuNy00LjFzNi4zLTI1LjUtNC4xLTMzLjdMNTI1LjYgMzg2LjdjMzkuNi00MC42IDY2LjQtODYuMSA3OS45LTExOC40YzMuMy03LjkgMy4zLTE2LjcgMC0yNC42Yy0xNC45LTM1LjctNDYuMi04Ny43LTkzLTEzMS4xQzQ2NS41IDY4LjggNDAwLjggMzIgMzIwIDMyYy02OC4yIDAtMTI1IDI2LjMtMTY5LjMgNjAuOEwzOC44IDUuMXpNMjIzLjEgMTQ5LjVDMjQ4LjYgMTI2LjIgMjgyLjcgMTEyIDMyMCAxMTJjNzkuNSAwIDE0NCA2NC41IDE0NCAxNDRjMCAyNC45LTYuMyA0OC4zLTE3LjQgNjguN0w0MDggMjk0LjVjOC40LTE5LjMgMTAuNi00MS40IDQuOC02My4zYy0xMS4xLTQxLjUtNDcuOC02OS40LTg4LjYtNzEuMWMtNS44LS4yLTkuMiA2LjEtNy40IDExLjdjMi4xIDYuNCAzLjMgMTMuMiAzLjMgMjAuM2MwIDEwLjItMi40IDE5LjgtNi42IDI4LjNsLTkwLjMtNzAuOHpNMzczIDM4OS45Yy0xNi40IDYuNS0zNC4zIDEwLjEtNTMgMTAuMWMtNzkuNSAwLTE0NC02NC41LTE0NC0xNDRjMC02LjkgLjUtMTMuNiAxLjQtMjAuMkw4My4xIDE2MS41QzYwLjMgMTkxLjIgNDQgMjIwLjggMzQuNSAyNDMuN2MtMy4zIDcuOS0zLjMgMTYuNyAwIDI0LjZjMTQuOSAzNS43IDQ2LjIgODcuNyA5MyAxMzEuMUMxNzQuNSA0NDMuMiAyMzkuMiA0ODAgMzIwIDQ4MGM0Ny44IDAgODkuOS0xMi45IDEyNi4yLTMyLjVMMzczIDM4OS45eiIvPjwvc3ZnPg=="
-                            />
-                        </div>
-
-                        <label id="staticrypt-remember-label" class="staticrypt-remember hidden">
-                            <input id="staticrypt-remember" type="checkbox" name="remember" />
-                            Remember me
-                        </label>
-
-                        <input type="submit" class="staticrypt-decrypt-button" value="DECRYPT" />
-                    </form>
-                </div>
-            </div>
-        </div>
-
-        <script>
-            // these variables will be filled when generating the file - the template format is 'variable_name'
-            const staticryptInitiator = 
-            ((function(){
-  const exports = {};
-  const cryptoEngine = ((function(){
-  const exports = {};
-  const { subtle } = crypto;
-
-const IV_BITS = 16 * 8;
-const HEX_BITS = 4;
-const ENCRYPTION_ALGO = "AES-CBC";
-
-/**
- * Translates between utf8 encoded hexadecimal strings
- * and Uint8Array bytes.
- */
-const HexEncoder = {
-    /**
-     * hex string -> bytes
-     * @param {string} hexString
-     * @returns {Uint8Array}
-     */
-    parse: function (hexString) {
-        if (hexString.length % 2 !== 0) throw "Invalid hexString";
-        const arrayBuffer = new Uint8Array(hexString.length / 2);
-
-        for (let i = 0; i < hexString.length; i += 2) {
-            const byteValue = parseInt(hexString.substring(i, i + 2), 16);
-            if (isNaN(byteValue)) {
-                throw "Invalid hexString";
-            }
-            arrayBuffer[i / 2] = byteValue;
-        }
-        return arrayBuffer;
-    },
-
-    /**
-     * bytes -> hex string
-     * @param {Uint8Array} bytes
-     * @returns {string}
-     */
-    stringify: function (bytes) {
-        const hexBytes = [];
-
-        for (let i = 0; i < bytes.length; ++i) {
-            let byteString = bytes[i].toString(16);
-            if (byteString.length < 2) {
-                byteString = "0" + byteString;
-            }
-            hexBytes.push(byteString);
-        }
-        return hexBytes.join("");
-    },
-};
-
-/**
- * Translates between utf8 strings and Uint8Array bytes.
- */
-const UTF8Encoder = {
-    parse: function (str) {
-        return new TextEncoder().encode(str);
-    },
-
-    stringify: function (bytes) {
-        return new TextDecoder().decode(bytes);
-    },
-};
-
-/**
- * Salt and encrypt a msg with a password.
- */
-async function encrypt(msg, hashedPassword) {
-    // Must be 16 bytes, unpredictable, and preferably cryptographically random. However, it need not be secret.
-    // https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/encrypt#parameters
-    const iv = crypto.getRandomValues(new Uint8Array(IV_BITS / 8));
-
-    const key = await subtle.importKey("raw", HexEncoder.parse(hashedPassword), ENCRYPTION_ALGO, false, ["encrypt"]);
-
-    const encrypted = await subtle.encrypt(
-        {
-            name: ENCRYPTION_ALGO,
-            iv: iv,
-        },
-        key,
-        UTF8Encoder.parse(msg)
-    );
-
-    // iv will be 32 hex characters, we prepend it to the ciphertext for use in decryption
-    return HexEncoder.stringify(iv) + HexEncoder.stringify(new Uint8Array(encrypted));
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fdf8f2">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Planner 2027">
+<title>Meu Planner 2027</title>
+<link rel="icon" href="img/icone.png"><link rel="apple-touch-icon" href="img/icone.png">
+<link rel="preload" href="fontes/lora.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fontes/poppins-300.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Poppins;font-weight:300;font-display:swap;src:url(fontes/poppins-300.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fontes/poppins-500.woff2) format("woff2")}
+@font-face{font-family:Lora;font-display:swap;src:url(fontes/lora.woff2) format("woff2")}
+@font-face{font-family:Crimson;font-display:swap;src:url(fontes/crimson.woff2) format("woff2")}
+@font-face{font-family:Crimson;font-style:italic;font-display:swap;src:url(fontes/crimson-i.woff2) format("woff2")}
+:root{--ink:#4a3f45;--soft:#8c8088;--line:#d9cfc6;--s:1.7rem;color-scheme:light}
+html{--vh:100vh;font-size:clamp(14px,min(1.9vw,1.38vh),19px);-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#fdf8f2}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:300 .85rem/1.4 Poppins,system-ui,sans-serif}
+h1,h2,h3,p{margin:0;font-weight:inherit}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+a,button,label,input[type=checkbox]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--t,#855c62);outline-offset:1px}
+.folha{position:relative;min-height:var(--vh);margin:0 auto;padding:calc(1.1rem + env(safe-area-inset-top)) 3.6rem 1.4rem 1.6rem;background:#fdf8f2 url(img/papel.webp) 0 0/15.4rem;overflow:clip;isolation:isolate}
+.topo,.pe{position:absolute;z-index:-1;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%}
+.topo{top:0;right:0;width:41.5rem;height:12rem;-webkit-mask:linear-gradient(#000 75%,transparent);mask:linear-gradient(#000 75%,transparent)}
+.pe{bottom:0;left:0;width:37.2rem;height:9rem;-webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%)}
+.l1{display:flex;gap:.6rem;flex-wrap:wrap;margin-left:-.2rem;min-height:2.1rem}
+.l2{display:flex;align-items:center;gap:.4rem;min-height:2.9rem;margin-top:.45rem;padding-right:7rem}
+h1{font:400 2.2rem/1.28 Lora,Georgia,serif;margin-right:auto}
+.l2 .ps{display:flex;gap:.5rem}
+.sub{color:var(--soft);min-height:1.2rem;margin-bottom:1rem}
+.pl{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2rem;padding:.2rem 1.3rem;border-radius:9rem;background:var(--bt);color:var(--t);font-weight:500;font-size:.8rem;line-height:1.2;text-align:center;white-space:nowrap;transition:filter .15s}
+.pl.home{background:var(--pl);font-size:.85rem;padding:.2rem 1.3rem .2rem .7rem}
+.pl svg{width:1rem;height:1rem;fill:currentColor}
+.pl.g{min-height:2.7rem}.pl.x{min-height:3.3rem}
+@media(hover:hover){.pl:hover,.tabs a:hover{filter:brightness(.95)}}
+.tw{position:absolute;right:0;top:0;bottom:0;width:2.6rem}
+.tabs{position:sticky;top:0;padding:4.6rem 0 .8rem;display:flex;flex-direction:column;gap:.3rem;height:var(--vh)}
+.tabs a{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;background:var(--tb);color:var(--t);border-radius:.7rem 0 0 .7rem;font-weight:500;font-size:.72rem}
+.tabs a.on{background:var(--ta);color:#fff}
+.g{display:grid;gap:.7rem;margin-bottom:.7rem}.g>*{min-width:0}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g6{grid-template-columns:repeat(6,minmax(0,1fr))}.g7{grid-template-columns:repeat(7,minmax(0,1fr))}
+.col{display:flex;flex-direction:column;gap:.7rem}.col>.cresce{flex:1}
+.bx{display:flex;flex-direction:column;background:#fff;border:1px solid var(--bd);border-radius:.8rem;padding:.25rem;margin-bottom:.7rem}
+.g>.bx,.col>.bx{margin-bottom:0}
+.bx>h2,.faixa{background:var(--hd);color:var(--t);border-radius:.5rem;padding:.2rem .8rem;font-weight:500;font-size:.85rem;line-height:1.2rem;min-height:1.6rem;display:flex;align-items:center;gap:.5rem}
+.bx>h2 .pl{margin:-.1rem -.5rem -.1rem auto;min-height:1.6rem}
+.faixa{margin-bottom:.4rem}
+.co{padding:.1rem .6rem .5rem;flex:1;display:flex;flex-direction:column}
+h3{font:400 1.3rem/1.5 Lora,serif;margin:.9rem 0 .5rem}
+input[type=text],textarea{font:400 max(16px,1.05rem)/var(--s) Crimson,Georgia,serif;color:var(--ink);background:none;border:0;border-radius:0;padding:0;margin:0;width:100%;min-width:0;outline-offset:0}
+input[type=text]{height:var(--s);border-bottom:1px solid var(--line)}
+input[type=text]:focus-visible,textarea:focus-visible{outline:0;background-color:var(--sf,#f5eaec)}
+textarea{display:block;resize:none;flex:1 0 auto;overflow:hidden}
+.pt{background-image:linear-gradient(transparent calc(100% - 2px),var(--line) 0 calc(100% - 1px),transparent 0);background-size:100% var(--s)}
+.dt{--s:1.42rem;background-image:radial-gradient(circle,#cfc4bd .07rem,transparent .09rem);background-size:1.42rem 1.42rem}
+.r{display:flex;align-items:flex-end;gap:.6rem;min-height:var(--s)}
+.r>input[type=checkbox],.r>.st{margin-bottom:.3rem}
+.r b{font:400 1rem/1.5rem Lora,serif;color:var(--t);width:.7rem;flex:none}
+.r .rot{flex:none;width:var(--rw,6.8rem);font-size:.8rem;line-height:1.6rem}
+.t .rot,.rot.t{color:var(--t);font-weight:500}
+.st{width:.75rem;height:.75rem;flex:none;fill:var(--b)}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:.95rem;height:.95rem;margin:0;border:1px solid var(--soft);border-radius:.28rem;background:#fff center/86% no-repeat;cursor:pointer}
+input[type=checkbox]::before{content:"";position:absolute;inset:-.45rem}
+input[type=checkbox]:checked{background-color:var(--b);border-color:var(--b);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.5l2.4 2.4 4.6-5.4'/%3E%3C/svg%3E")}
+.op{display:flex;flex-wrap:wrap;gap:.3rem .8rem}.op label,.og label{display:flex;align-items:center;gap:.5rem;min-height:1.7rem;font-size:.8rem;cursor:pointer}
+.og{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));flex:1}
+.pg{display:flex;gap:.15rem;flex:1;margin:.2rem 0}
+.pg button{flex:1;height:1.3rem;border:1px solid var(--bd);border-radius:.25rem;background:var(--sf);color:var(--soft);font-size:.55rem;min-width:0}
+.pg button.on{background:var(--b);color:#fff}
+.ag{display:flex;justify-content:space-between;padding:.3rem .4rem}
+.ag button{width:1.5rem;height:1.5rem;border:1.2px solid var(--b);border-radius:50%;background:#fff}.ag button.on{background:var(--b)}
+.tb{border:1px solid var(--bd);border-radius:.8rem;background:#fff;overflow:auto;margin-bottom:.8rem}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th{background:var(--hd);color:var(--t);font-weight:500;font-size:.75rem;line-height:1.2;padding:.35rem .2rem;height:1.9rem}
+td{border:1px solid var(--line);border-width:1px 0 0 1px;height:var(--h,2rem);padding:0 .35rem;text-align:center;vertical-align:middle;font-size:.78rem}
+td:first-child{border-left:0}
+td input[type=text]{border:0;height:100%;min-height:calc(var(--h,2rem) - 2px);display:block}
+td input[type=checkbox]{display:block;margin:auto}
+td.d{color:var(--t);font-weight:500}td.e{text-align:left}td.f{font-weight:500}
+.mini{padding:.25rem .25rem .6rem}.mini .cg{display:grid;grid-template-columns:repeat(8,1fr);text-align:center;font-size:.78rem;padding:.3rem .2rem 0}
+.mini .cg>*{height:2.02rem;display:grid;place-items:center}.mini .cg>i{height:1.6rem;font-style:normal;font-size:.62rem}
+.mini .cg a.w{font-size:.62rem;color:var(--t)}
+.mini a.f span,.mini a.c span{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:#efb1a5}.mini a.c span{background:#d2c1dd}
+.mini a.h{font-weight:500;text-decoration:underline;text-underline-offset:.2em}
+.cal{display:grid;grid-template-columns:2.8rem repeat(7,minmax(0,1fr));gap:.17rem;margin-bottom:.8rem}
+.cal .cab{grid-column:1/-1;display:grid;grid-template-columns:subgrid;grid-template-columns:2.8rem repeat(7,minmax(0,1fr));gap:.17rem;background:var(--bd);color:var(--t);border-radius:.5rem;font-weight:500;font-size:.8rem;line-height:2rem;text-align:center}
+.cal .w{display:grid;place-items:center;background:var(--wk);color:var(--t);border-radius:.4rem;font:400 1.1rem Lora,serif}
+.dc{position:relative;display:flex;flex-direction:column;height:max(5.6rem,calc((var(--vh) - var(--fora))/var(--n)));background:#fff;border:1px solid var(--bq);border-radius:.4rem;padding:.15rem .3rem .3rem;overflow:hidden}
+.dc.v{background:#f5f1ec}.dc.f{background:#fbece9}.dc.c{background:#f2ecf4}.dc.h{box-shadow:inset 0 0 0 .15rem var(--b)}
+.dc>a.n{font:400 1.5rem/1.35 Lora,serif}.dc.dom>a.n,.dc.f>a.n{color:#97584c}
+.dc small{font-size:.58rem;line-height:.75rem;color:#647360}.dc small.f{color:#97584c}.dc small.c{color:#776281}
+.dc textarea{--s:1.5rem;flex:1 1 0;height:0;min-height:0;overflow:auto;line-height:1.1}
+.dc .pl{min-height:1.2rem;padding:.05rem .2rem;font-size:.56rem;flex:none}
+.soc{display:none}
+.dia4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto 1fr;gap:.3rem .9rem;--s:1.7rem;padding:.1rem .3rem .3rem}.dia4>div{grid-row:1/3}.dia4>.an,.dia4>.fz{grid-row:auto;grid-column:4}
+.dia4>div{display:flex;flex-direction:column;min-width:0}
+.dia4 h4{margin:0;font-weight:500;font-size:.75rem;line-height:1.4rem;color:var(--t)}
+.dia4 .hr{width:2rem;flex:none}
+.dia4 .fz{min-height:0}.fz{background:#f2ecf4;color:#776281;border-radius:.6rem;padding:.5rem;display:flex;flex-direction:column;flex:1 0 auto;font-size:.65rem;min-height:7.5rem}
+.fz strong{font-weight:500;font-size:.85rem;color:var(--ink);line-height:1.5}.fz em{font:italic 400 .9rem/1.25 Crimson,serif}.fz em+em{color:var(--ink)}
+.fz .ps{margin-top:auto;padding-top:.5rem;display:flex;gap:.3rem;flex-wrap:wrap}.fz .pl{flex:1;min-height:1.5rem;padding:.1rem .4rem}
+.tx{padding:.1rem .4rem}.tx h4{margin:0;color:var(--t);font-weight:500;font-size:.85rem;line-height:1.3}
+.tx p{font:400 1.08rem/1.28 Crimson,serif;margin-bottom:.65rem}.tx.gr h4{font:400 1.2rem/1.4 Lora,serif}.tx .pl{margin:0 0 .8rem;min-width:13rem}
+.or{background:var(--sf);border-radius:1rem;padding:.7rem 1.1rem 1.2rem;margin-bottom:.8rem;min-height:7rem}.or h4{margin:0;color:var(--t);font-weight:500}.or p{font:italic 400 1.2rem/1.35 Crimson,serif}
+.fs{display:grid;grid-template-columns:10.4rem 1fr;gap:1rem;padding:.25rem;min-height:9.6rem}
+.fs>div:first-child{background:var(--wk);color:var(--t);border-radius:.6rem;display:grid;place-items:center;font:400 1.3rem Lora,serif}
+.fs .tt{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;padding-top:.3rem}.fs strong{font-weight:500;font-size:1rem}
+.fs .ps{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end}.fs .pl{min-height:1.8rem;min-width:7rem}
+.fs p{font:400 .92rem/1.25 Crimson,serif}.fs em{font:italic 400 1rem/1.3 Crimson,serif;color:var(--t)}.fs p.i{font-style:italic}.fs p.s{color:var(--soft)}
+.ce{display:grid;grid-template-columns:4.4rem 8.2rem 1fr 6.2rem 9.5rem;align-items:center;gap:.6rem;background:#fff;border:1px solid var(--bd);border-radius:.6rem;padding:.35rem .6rem .35rem 1.1rem;margin-bottom:.3rem}
+.ce:nth-child(odd){background:var(--sf2)}.ce b{font:400 1.1rem Lora,serif;color:var(--t)}.ce i{font-style:normal;color:var(--soft);font-size:.8rem}.ce strong{font-weight:500;font-size:.9rem}
+.da{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(11,1.7rem);padding:.5rem .7rem}
+.da a{display:flex;align-items:center;gap:.6rem}.da a::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:#97af92}.da a.f::before{background:#e58673}.da b{font-weight:500;color:#647360;width:3.4rem}.da a.f b{color:#97584c}
+.hm{display:grid;grid-template-columns:9.6rem 1fr;gap:.8rem;padding:.3rem .6rem .4rem;margin-bottom:.35rem;align-items:start}
+.hm .dg{display:grid;grid-template-columns:repeat(16,1fr);gap:.1rem 0}.hm label{display:flex;flex-direction:column;align-items:center;font-size:.6rem;line-height:.95rem;color:var(--soft);cursor:pointer}.hm input[type=checkbox]{border-color:var(--b)}
+.hm input[type=checkbox]::before{inset:-1rem -.35rem -.1rem}
+.hm .rot{color:var(--t);font-weight:500;font-size:.65rem}
+.ic{display:grid;grid-template-columns:repeat(5,1fr);row-gap:1.6rem;margin:.4rem 0 1.4rem}
+.ic a{display:flex;flex-direction:column;align-items:center;gap:.6rem;font-weight:500;font-size:.78rem;line-height:1.2;text-align:center}
+.ic a:nth-child(11){grid-column:2}
+.ic span{width:5.4rem;height:5.4rem;border-radius:50%;background:var(--wk);border:1px solid var(--bd);display:grid;place-items:center}
+.ic svg{width:3.2rem;height:3.2rem;fill:#fff;stroke:var(--t);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}.ic text{fill:var(--t);stroke:none;font:500 9px Poppins}
+.fr{background:var(--hd);border-radius:1rem;padding:1.4rem 1.6rem;display:flex;gap:1rem;font:italic 400 1.4rem/1.3 Crimson,serif;min-height:0}.fr svg{width:1.4rem;height:1.4rem;flex:none;fill:var(--b)}
+.img{position:relative;flex:1;min-height:12rem;display:grid;place-items:center;color:var(--soft);text-align:center;cursor:pointer;border-radius:.5rem;overflow:hidden}.img input{position:absolute;inset:0;opacity:0;cursor:pointer}.img img{width:100%;height:100%;object-fit:contain;position:absolute}.img .pl{position:absolute;right:.4rem;bottom:.4rem;z-index:1}
+.cop{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1.6rem;color:var(--soft);font-size:.78rem}
+.capa{padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:var(--vh)}
+.capa .topo{width:100%;height:26.2rem;-webkit-mask:linear-gradient(#000 85%,transparent);mask:linear-gradient(#000 85%,transparent)}.capa .pe{width:100%;height:31.2rem;-webkit-mask:linear-gradient(transparent,#000 15%);mask:linear-gradient(transparent,#000 15%)}
+.cart{width:45.4rem;max-width:calc(100% - 2.4rem);border:1px solid #dfb9bf;border-radius:2.4rem;padding:.75rem;background:#fdf8f2cc;margin-top:-2rem}
+.cart>div{border:1px solid #c1cfbe;border-radius:1.9rem;padding:2rem 3rem 2.2rem;text-align:center}
+.cart h1{font-size:3.3rem;line-height:1.2;color:#804b34;margin:0}.cart h1 span{display:block;font-size:5rem;line-height:1.05;color:#855c62}
+.cart p{font:italic 400 1.5rem/1.3 Crimson,serif;margin:1rem 0 2.6rem}.cart label{display:flex;align-items:flex-end;gap:.8rem;color:var(--soft);font-size:1rem;white-space:nowrap}.cart input{border-color:#dfb9bf!important;font-size:max(16px,1.4rem)!important}
+.ets{display:flex;justify-content:center;align-items:center;gap:2.2rem;margin-bottom:.6rem}
+.capa>.pl{margin-top:1.5rem;min-width:12.4rem;min-height:2.4rem}
+.des{position:relative;flex:1;min-height:20rem;touch-action:none;cursor:crosshair}.des canvas{position:absolute;inset:0;width:100%;height:100%}
+.fer{display:flex;gap:.6rem;align-items:center;padding:.5rem .6rem;flex-wrap:wrap}.fer .cor{width:1.8rem;height:1.8rem;border-radius:50%;background:var(--b);border:.2rem solid #fff;box-shadow:0 0 0 1px var(--bd)}.fer .cor.on{box-shadow:0 0 0 .2rem var(--t)}
+@media(min-width:1760px){html{background:#efe7dc}.folha{width:1760px;box-shadow:0 0 2rem #7a5c4a2e}}
+@media(max-width:719px){
+html{font-size:16px;background:#fdf8f2}:root{--s:1.85rem}
+.cp{min-height:0!important}.cheia{--alto:20rem}.folha{padding:calc(.9rem + env(safe-area-inset-top)) .8rem calc(5.4rem + env(safe-area-inset-bottom));min-height:var(--vh)}
+.topo{width:29rem;height:8.4rem}.pe{width:22rem;height:5.3rem;bottom:calc(3.3rem + env(safe-area-inset-bottom))}
+h1{font-size:1.75rem}.l2{flex-wrap:wrap;padding-right:0;gap:.5rem;margin-top:.6rem}.l2 .ps{flex-wrap:wrap}
+.pl{min-height:2.3rem;padding:.2rem 1rem}.pl.home{min-height:2.3rem}
+.sub{margin:.2rem 0 .9rem}
+.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}.g4.p,.g3.p,.g2.p{grid-template-columns:repeat(2,minmax(0,1fr))}.g6.p,.g7.p{grid-template-columns:repeat(3,minmax(0,1fr))}.g7.p .pl,.g6.p .pl,.g3.p .pl{padding:.2rem .3rem;white-space:normal}
+.g2.ano,.g3.ano{grid-template-columns:repeat(2,minmax(0,1fr))}.mini .cg{padding:.2rem 0 0;font-size:.7rem}.mini .cg a.w,.mini .cg>i{font-size:.56rem}.mini a.f span,.mini a.c span{width:1.3rem;height:1.3rem}
+.bx>h2,.faixa{min-height:1.9rem}.bx>h2 .pl{min-height:1.7rem}
+input[type=checkbox]{width:1.2rem;height:1.2rem}
+.og{--n:2!important}.og.n3{--n:3!important}
+.r .rot{font-size:.82rem}
+.tw{position:fixed;top:auto;left:0;right:0;bottom:0;width:auto;z-index:5;background:#fdf8f2f2;border-top:1px solid #eadfd3;padding:.45rem 0 calc(.45rem + env(safe-area-inset-bottom))}
+.tabs{position:static;flex-direction:row;height:auto;gap:.35rem;overflow-x:auto;padding:0 .8rem;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs a{writing-mode:horizontal-tb;flex:none;border-radius:.7rem;min-height:2.6rem;padding:0 .95rem;font-size:.82rem}
+.cal,.cal .cab{grid-template-columns:1.7rem repeat(7,minmax(0,1fr))}.cal .cab{font-size:.62rem}.cal .cab span{overflow:hidden;text-overflow:clip}
+.cal .w{font-size:.75rem}.dc{height:3.5rem;padding:.1rem;align-items:center}.dc>a.n{font-size:1.1rem;position:absolute;inset:0;text-align:center;padding-top:.25rem}
+.dc small,.dc textarea,.dc .pl{display:none}.dc.tem::after{content:"";position:absolute;bottom:.5rem;width:.45rem;height:.45rem;border-radius:50%;background:var(--b)}
+.dia4>div,.dia4>.an,.dia4>.fz{grid-row:auto;grid-column:auto}
+.dia4{grid-template-columns:minmax(0,1fr);--s:1.85rem;gap:.6rem}.fz{font-size:.7rem;min-height:7rem}.fz .pl{min-height:2.1rem}
+.fs{grid-template-columns:minmax(0,1fr);gap:.4rem}.fs>div:first-child{padding:.3rem}.fs .tt{flex-direction:column}.fs>div:last-child{padding:0 .5rem .5rem}.fs p{font-size:1.02rem}.fs .ps{justify-content:flex-start}
+.ce{grid-template-columns:3.2rem 1fr auto;padding:.5rem .7rem}.ce i{grid-column:2;grid-row:2}.ce strong{grid-column:2;grid-row:1}.ce b{grid-row:1/3}.ce .pl{grid-column:3;min-height:1.9rem;font-size:.75rem}
+.da{display:block;padding:.4rem .6rem}.da a{min-height:2rem}
+.hm{grid-template-columns:minmax(0,1fr)}.hm .dg{grid-template-columns:repeat(8,1fr);gap:.3rem 0}.hm label{font-size:.7rem;line-height:1.1rem}
+.tb.lg table{min-width:var(--mw,36rem)}.tb.lg td:first-child,.tb.lg th:first-child{position:sticky;left:0;z-index:1}.tb.lg td:first-child{background:#fff;box-shadow:1px 0 var(--line)}
+.ic{grid-template-columns:repeat(3,1fr);margin-bottom:2rem;row-gap:1.1rem}.ic a:nth-child(11){grid-column:auto}.ic a:nth-child(13){grid-column:2}
+.ag{gap:.2rem;padding:.4rem 0}.ag button{width:1.7rem;height:1.7rem}
+.capa{padding:0;min-height:100svh}.capa .topo{width:38rem;height:16.7rem}.capa .pe{width:38rem;height:19.9rem;bottom:0;left:auto;right:0}
+.cart{margin:0}.cart>div{padding:1.4rem 1.2rem 1.6rem}.cart h1{font-size:2.1rem}.cart h1 span{font-size:3.6rem}.cart p{margin-bottom:1.6rem}
+.des{min-height:32rem}.pg button{height:1.7rem}
 }
-exports.encrypt = encrypt;
-
-/**
- * Decrypt a salted msg using a password.
- *
- * @param {string} encryptedMsg
- * @param {string} hashedPassword
- * @returns {Promise<string>}
- */
-async function decrypt(encryptedMsg, hashedPassword) {
-    const ivLength = IV_BITS / HEX_BITS;
-    const iv = HexEncoder.parse(encryptedMsg.substring(0, ivLength));
-    const encrypted = encryptedMsg.substring(ivLength);
-
-    const key = await subtle.importKey("raw", HexEncoder.parse(hashedPassword), ENCRYPTION_ALGO, false, ["decrypt"]);
-
-    const outBuffer = await subtle.decrypt(
-        {
-            name: ENCRYPTION_ALGO,
-            iv: iv,
-        },
-        key,
-        HexEncoder.parse(encrypted)
-    );
-
-    return UTF8Encoder.stringify(new Uint8Array(outBuffer));
-}
-exports.decrypt = decrypt;
-
-/**
- * Salt and hash the password so it can be stored in localStorage without opening a password reuse vulnerability.
- *
- * @param {string} password
- * @param {string} salt
- * @returns {Promise<string>}
- */
-async function hashPassword(password, salt) {
-    // we hash the password in multiple steps, each adding more iterations. This is because we used to allow less
-    // iterations, so for backward compatibility reasons, we need to support going from that to more iterations.
-    let hashedPassword = await hashLegacyRound(password, salt);
-
-    hashedPassword = await hashSecondRound(hashedPassword, salt);
-
-    return hashThirdRound(hashedPassword, salt);
-}
-exports.hashPassword = hashPassword;
-
-/**
- * This hashes the password with 1k iterations. This is a low number, we need this function to support backwards
- * compatibility.
- *
- * @param {string} password
- * @param {string} salt
- * @returns {Promise<string>}
- */
-function hashLegacyRound(password, salt) {
-    return pbkdf2(password, salt, 1000, "SHA-1");
-}
-exports.hashLegacyRound = hashLegacyRound;
-
-/**
- * Add a second round of iterations. This is because we used to use 1k, so for backwards compatibility with
- * remember-me/autodecrypt links, we need to support going from that to more iterations.
- *
- * @param hashedPassword
- * @param salt
- * @returns {Promise<string>}
- */
-function hashSecondRound(hashedPassword, salt) {
-    return pbkdf2(hashedPassword, salt, 14000, "SHA-256");
-}
-exports.hashSecondRound = hashSecondRound;
-
-/**
- * Add a third round of iterations to bring total number to 600k. This is because we used to use 1k, then 15k, so for
- * backwards compatibility with remember-me/autodecrypt links, we need to support going from that to more iterations.
- *
- * @param hashedPassword
- * @param salt
- * @returns {Promise<string>}
- */
-function hashThirdRound(hashedPassword, salt) {
-    return pbkdf2(hashedPassword, salt, 585000, "SHA-256");
-}
-exports.hashThirdRound = hashThirdRound;
-
-/**
- * Salt and hash the password so it can be stored in localStorage without opening a password reuse vulnerability.
- *
- * @param {string} password
- * @param {string} salt
- * @param {int} iterations
- * @param {string} hashAlgorithm
- * @returns {Promise<string>}
- */
-async function pbkdf2(password, salt, iterations, hashAlgorithm) {
-    const key = await subtle.importKey("raw", UTF8Encoder.parse(password), "PBKDF2", false, ["deriveBits"]);
-
-    const keyBytes = await subtle.deriveBits(
-        {
-            name: "PBKDF2",
-            hash: hashAlgorithm,
-            iterations,
-            salt: UTF8Encoder.parse(salt),
-        },
-        key,
-        256
-    );
-
-    return HexEncoder.stringify(new Uint8Array(keyBytes));
-}
-
-function generateRandomSalt() {
-    const bytes = crypto.getRandomValues(new Uint8Array(128 / 8));
-
-    return HexEncoder.stringify(new Uint8Array(bytes));
-}
-exports.generateRandomSalt = generateRandomSalt;
-
-async function signMessage(hashedPassword, message) {
-    const key = await subtle.importKey(
-        "raw",
-        HexEncoder.parse(hashedPassword),
-        {
-            name: "HMAC",
-            hash: "SHA-256",
-        },
-        false,
-        ["sign"]
-    );
-    const signature = await subtle.sign("HMAC", key, UTF8Encoder.parse(message));
-
-    return HexEncoder.stringify(new Uint8Array(signature));
-}
-exports.signMessage = signMessage;
-
-function getRandomAlphanum() {
-    const possibleCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-    let byteArray;
-    let parsedInt;
-
-    // Keep generating new random bytes until we get a value that falls
-    // within a range that can be evenly divided by possibleCharacters.length
-    do {
-        byteArray = crypto.getRandomValues(new Uint8Array(1));
-        // extract the lowest byte to get an int from 0 to 255 (probably unnecessary, since we're only generating 1 byte)
-        parsedInt = byteArray[0] & 0xff;
-    } while (parsedInt >= 256 - (256 % possibleCharacters.length));
-
-    // Take the modulo of the parsed integer to get a random number between 0 and totalLength - 1
-    const randomIndex = parsedInt % possibleCharacters.length;
-
-    return possibleCharacters[randomIndex];
-}
-
-/**
- * Generate a random string of a given length.
- *
- * @param {int} length
- * @returns {string}
- */
-function generateRandomString(length) {
-    let randomString = "";
-
-    for (let i = 0; i < length; i++) {
-        randomString += getRandomAlphanum();
-    }
-
-    return randomString;
-}
-exports.generateRandomString = generateRandomString;
-
-  return exports;
-})());
-const codec = ((function(){
-  const exports = {};
-  /**
- * Initialize the codec with the provided cryptoEngine - this return functions to encode and decode messages.
- *
- * @param cryptoEngine - the engine to use for encryption / decryption
- */
-function init(cryptoEngine) {
-    const exports = {};
-
-    /**
-     * Top-level function for encoding a message.
-     * Includes password hashing, encryption, and signing.
-     *
-     * @param {string} msg
-     * @param {string} password
-     * @param {string} salt
-     *
-     * @returns {string} The encoded text
-     */
-    async function encode(msg, password, salt) {
-        const hashedPassword = await cryptoEngine.hashPassword(password, salt);
-
-        const encrypted = await cryptoEngine.encrypt(msg, hashedPassword);
-
-        // we use the hashed password in the HMAC because this is effectively what will be used a password (so we can store
-        // it in localStorage safely, we don't use the clear text password)
-        const hmac = await cryptoEngine.signMessage(hashedPassword, encrypted);
-
-        return hmac + encrypted;
-    }
-    exports.encode = encode;
-
-    /**
-     * Encode using a password that has already been hashed. This is useful to encode multiple messages in a row, that way
-     * we don't need to hash the password multiple times.
-     *
-     * @param {string} msg
-     * @param {string} hashedPassword
-     *
-     * @returns {string} The encoded text
-     */
-    async function encodeWithHashedPassword(msg, hashedPassword) {
-        const encrypted = await cryptoEngine.encrypt(msg, hashedPassword);
-
-        // we use the hashed password in the HMAC because this is effectively what will be used a password (so we can store
-        // it in localStorage safely, we don't use the clear text password)
-        const hmac = await cryptoEngine.signMessage(hashedPassword, encrypted);
-
-        return hmac + encrypted;
-    }
-    exports.encodeWithHashedPassword = encodeWithHashedPassword;
-
-    /**
-     * Top-level function for decoding a message.
-     * Includes signature check and decryption.
-     *
-     * @param {string} signedMsg
-     * @param {string} hashedPassword
-     * @param {string} salt
-     * @param {int} backwardCompatibleAttempt
-     * @param {string} originalPassword
-     *
-     * @returns {Object} {success: true, decoded: string} | {success: false, message: string}
-     */
-    async function decode(signedMsg, hashedPassword, salt, backwardCompatibleAttempt = 0, originalPassword = "") {
-        const encryptedHMAC = signedMsg.substring(0, 64);
-        const encryptedMsg = signedMsg.substring(64);
-        const decryptedHMAC = await cryptoEngine.signMessage(hashedPassword, encryptedMsg);
-
-        if (decryptedHMAC !== encryptedHMAC) {
-            // we have been raising the number of iterations in the hashing algorithm multiple times, so to support the old
-            // remember-me/autodecrypt links we need to try bringing the old hashes up to speed.
-            originalPassword = originalPassword || hashedPassword;
-            if (backwardCompatibleAttempt === 0) {
-                const updatedHashedPassword = await cryptoEngine.hashThirdRound(originalPassword, salt);
-
-                return decode(signedMsg, updatedHashedPassword, salt, backwardCompatibleAttempt + 1, originalPassword);
-            }
-            if (backwardCompatibleAttempt === 1) {
-                let updatedHashedPassword = await cryptoEngine.hashSecondRound(originalPassword, salt);
-                updatedHashedPassword = await cryptoEngine.hashThirdRound(updatedHashedPassword, salt);
-
-                return decode(signedMsg, updatedHashedPassword, salt, backwardCompatibleAttempt + 1, originalPassword);
-            }
-
-            return { success: false, message: "Signature mismatch" };
-        }
-
-        return {
-            success: true,
-            decoded: await cryptoEngine.decrypt(encryptedMsg, hashedPassword),
-        };
-    }
-    exports.decode = decode;
-
-    return exports;
-}
-exports.init = init;
-
-  return exports;
-})());
-const decode = codec.init(cryptoEngine).decode;
-
-/**
- * Initialize the staticrypt module, that exposes functions callbable by the password_template.
- *
- * @param {{
- *  staticryptEncryptedMsgUniqueVariableName: string,
- *  isRememberEnabled: boolean,
- *  rememberDurationInDays: number,
- *  staticryptSaltUniqueVariableName: string,
- * }} staticryptConfig - object of data that is stored on the password_template at encryption time.
- *
- * @param {{
- *  rememberExpirationKey: string,
- *  rememberPassphraseKey: string,
- *  replaceHtmlCallback: function,
- *  clearLocalStorageCallback: function,
- * }} templateConfig - object of data that can be configured by a custom password_template.
- */
-function init(staticryptConfig, templateConfig) {
-    const exports = {};
-
-    /**
-     * Decrypt our encrypted page, replace the whole HTML.
-     *
-     * @param {string} hashedPassword
-     * @returns {Promise<boolean>}
-     */
-    async function decryptAndReplaceHtml(hashedPassword) {
-        const { staticryptEncryptedMsgUniqueVariableName, staticryptSaltUniqueVariableName } = staticryptConfig;
-        const { replaceHtmlCallback } = templateConfig;
-
-        const result = await decode(
-            staticryptEncryptedMsgUniqueVariableName,
-            hashedPassword,
-            staticryptSaltUniqueVariableName
-        );
-        if (!result.success) {
-            return false;
-        }
-        const plainHTML = result.decoded;
-
-        // if the user configured a callback call it, otherwise just replace the whole HTML
-        if (typeof replaceHtmlCallback === "function") {
-            replaceHtmlCallback(plainHTML);
-        } else {
-            document.write(plainHTML);
-            document.close();
-        }
-
-        return true;
-    }
-
-    /**
-     * Attempt to decrypt the page and replace the whole HTML.
-     *
-     * @param {string} password
-     * @param {boolean} isRememberChecked
-     *
-     * @returns {Promise<{isSuccessful: boolean, hashedPassword?: string}>} - we return an object, so that if we want to
-     *   expose more information in the future we can do it without breaking the password_template
-     */
-    async function handleDecryptionOfPage(password, isRememberChecked) {
-        const { staticryptSaltUniqueVariableName } = staticryptConfig;
-
-        // decrypt and replace the whole page
-        const hashedPassword = await cryptoEngine.hashPassword(password, staticryptSaltUniqueVariableName);
-        return handleDecryptionOfPageFromHash(hashedPassword, isRememberChecked);
-    }
-    exports.handleDecryptionOfPage = handleDecryptionOfPage;
-
-    async function handleDecryptionOfPageFromHash(hashedPassword, isRememberChecked) {
-        const { isRememberEnabled, rememberDurationInDays } = staticryptConfig;
-        const { rememberExpirationKey, rememberPassphraseKey } = templateConfig;
-
-        const isDecryptionSuccessful = await decryptAndReplaceHtml(hashedPassword);
-
-        if (!isDecryptionSuccessful) {
-            return {
-                isSuccessful: false,
-                hashedPassword,
-            };
-        }
-
-        // remember the hashedPassword and set its expiration if necessary
-        if (isRememberEnabled && isRememberChecked) {
-            window.localStorage.setItem(rememberPassphraseKey, hashedPassword);
-
-            // set the expiration if the duration isn't 0 (meaning no expiration)
-            if (rememberDurationInDays > 0) {
-                window.localStorage.setItem(
-                    rememberExpirationKey,
-                    (new Date().getTime() + rememberDurationInDays * 24 * 60 * 60 * 1000).toString()
-                );
-            }
-        }
-
-        return {
-            isSuccessful: true,
-            hashedPassword,
-        };
-    }
-    exports.handleDecryptionOfPageFromHash = handleDecryptionOfPageFromHash;
-
-    /**
-     * Clear localstorage from staticrypt related values
-     */
-    function clearLocalStorage() {
-        const { clearLocalStorageCallback, rememberExpirationKey, rememberPassphraseKey } = templateConfig;
-
-        if (typeof clearLocalStorageCallback === "function") {
-            clearLocalStorageCallback();
-        } else {
-            localStorage.removeItem(rememberPassphraseKey);
-            localStorage.removeItem(rememberExpirationKey);
-        }
-    }
-
-    async function handleDecryptOnLoad() {
-        let isSuccessful = await decryptOnLoadFromUrl();
-
-        if (!isSuccessful) {
-            isSuccessful = await decryptOnLoadFromRememberMe();
-        }
-
-        return { isSuccessful };
-    }
-    exports.handleDecryptOnLoad = handleDecryptOnLoad;
-
-    /**
-     * Clear storage if we are logging out
-     *
-     * @returns {boolean} - whether we logged out
-     */
-    function logoutIfNeeded() {
-        const logoutKey = "staticrypt_logout";
-
-        // handle logout through query param
-        const queryParams = new URLSearchParams(window.location.search);
-        if (queryParams.has(logoutKey)) {
-            clearLocalStorage();
-            return true;
-        }
-
-        // handle logout through URL fragment
-        const hash = window.location.hash.substring(1);
-        if (hash.includes(logoutKey)) {
-            clearLocalStorage();
-            return true;
-        }
-
-        return false;
-    }
-
-    /**
-     * To be called on load: check if we want to try to decrypt and replace the HTML with the decrypted content, and
-     * try to do it if needed.
-     *
-     * @returns {Promise<boolean>} true if we derypted and replaced the whole page, false otherwise
-     */
-    async function decryptOnLoadFromRememberMe() {
-        const { rememberDurationInDays } = staticryptConfig;
-        const { rememberExpirationKey, rememberPassphraseKey } = templateConfig;
-
-        // if we are login out, terminate
-        if (logoutIfNeeded()) {
-            return false;
-        }
-
-        // if there is expiration configured, check if we're not beyond the expiration
-        if (rememberDurationInDays && rememberDurationInDays > 0) {
-            const expiration = localStorage.getItem(rememberExpirationKey),
-                isExpired = expiration && new Date().getTime() > parseInt(expiration);
-
-            if (isExpired) {
-                clearLocalStorage();
-                return false;
-            }
-        }
-
-        const hashedPassword = localStorage.getItem(rememberPassphraseKey);
-
-        if (hashedPassword) {
-            // try to decrypt
-            const isDecryptionSuccessful = await decryptAndReplaceHtml(hashedPassword);
-
-            // if the decryption is unsuccessful the password might be wrong - silently clear the saved data and let
-            // the user fill the password form again
-            if (!isDecryptionSuccessful) {
-                clearLocalStorage();
-                return false;
-            }
-
-            return true;
-        }
-
-        return false;
-    }
-
-    async function decryptOnLoadFromUrl() {
-        const passwordKey = "staticrypt_pwd";
-        const rememberMeKey = "remember_me";
-
-        // try to get the password from the query param (for backward compatibility - we now want to avoid this method,
-        // since it sends the hashed password to the server which isn't needed)
-        const queryParams = new URLSearchParams(window.location.search);
-        const hashedPasswordQuery = queryParams.get(passwordKey);
-        const rememberMeQuery = queryParams.get(rememberMeKey);
-
-        const urlFragment = window.location.hash.substring(1);
-        // get the password from the url fragment
-        const hashedPasswordRegexMatch = urlFragment.match(new RegExp(passwordKey + "=([^&]*)"));
-        const hashedPasswordFragment = hashedPasswordRegexMatch ? hashedPasswordRegexMatch[1] : null;
-        const rememberMeFragment = urlFragment.includes(rememberMeKey);
-
-        const hashedPassword = hashedPasswordFragment || hashedPasswordQuery;
-        const rememberMe = rememberMeFragment || rememberMeQuery;
-
-        if (hashedPassword) {
-            return handleDecryptionOfPageFromHash(hashedPassword, rememberMe);
-        }
-
-        return false;
-    }
-
-    return exports;
-}
-exports.init = init;
-
-  return exports;
-})());
-        ;
-            const templateError = "template_error",
-                templateToggleAltShow = "template_toggle_show",
-                templateToggleAltHide = "template_toggle_hide",
-                isRememberEnabled = true,
-                staticryptConfig = {"staticryptEncryptedMsgUniqueVariableName":"17c378b5856d48466c881b2f6c447334df58187fda1fa77429a7c63fc284c16396c9660bcb84553c9b03ed26099da22e7304fe5897406bbcaeb0dd09ba74a9b074552f55b18a9ea9f87606a95f25e3ddc4ad431282392f459168fe71825575a5","isRememberEnabled":true,"rememberDurationInDays":0,"staticryptSaltUniqueVariableName":"e9dc85e0b17b2603da0bee3bf821e9f3"};
-
-            // you can edit these values to customize some of the behavior of StatiCrypt
-            const templateConfig = {
-                rememberExpirationKey: "staticrypt_expiration",
-                rememberPassphraseKey: "staticrypt_passphrase",
-                replaceHtmlCallback: null,
-                clearLocalStorageCallback: null,
-            };
-
-            // init the staticrypt engine
-            const staticrypt = staticryptInitiator.init(staticryptConfig, templateConfig);
-
-            // try to automatically decrypt on load if there is a saved password
-            window.onload = async function () {
-                const { isSuccessful } = await staticrypt.handleDecryptOnLoad();
-
-                // if we didn't decrypt anything on load, show the password prompt. Otherwise the content has already been
-                // replaced, no need to do anything
-                if (!isSuccessful) {
-                    // hide loading screen
-                    document.getElementById("staticrypt_loading").classList.add("hidden");
-                    document.getElementById("staticrypt_content").classList.remove("hidden");
-                    document.getElementById("staticrypt-password").focus();
-
-                    // show the remember me checkbox
-                    if (isRememberEnabled) {
-                        document.getElementById("staticrypt-remember-label").classList.remove("hidden");
-                    }
-                }
-            };
-
-            // toggle password visibility
-            const toggleIcon = document.querySelector(".staticrypt-toggle-password-visibility");
-            // these two icons are coming from FontAwesome
-            const imgSrcEyeClosed =
-                "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNTEyIj48IS0tIUZvbnQgQXdlc29tZSBGcmVlIDYuNS4yIGJ5IEBmb250YXdlc29tZSAtIGh0dHBzOi8vZm9udGF3ZXNvbWUuY29tIExpY2Vuc2UgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbS9saWNlbnNlL2ZyZWUgQ29weXJpZ2h0IDIwMjQgRm9udGljb25zLCBJbmMuLS0+PHBhdGggZD0iTTM4LjggNS4xQzI4LjQtMy4xIDEzLjMtMS4yIDUuMSA5LjJTLTEuMiAzNC43IDkuMiA0Mi45bDU5MiA0NjRjMTAuNCA4LjIgMjUuNSA2LjMgMzMuNy00LjFzNi4zLTI1LjUtNC4xLTMzLjdMNTI1LjYgMzg2LjdjMzkuNi00MC42IDY2LjQtODYuMSA3OS45LTExOC40YzMuMy03LjkgMy4zLTE2LjcgMC0yNC42Yy0xNC45LTM1LjctNDYuMi04Ny43LTkzLTEzMS4xQzQ2NS41IDY4LjggNDAwLjggMzIgMzIwIDMyYy02OC4yIDAtMTI1IDI2LjMtMTY5LjMgNjAuOEwzOC44IDUuMXpNMjIzLjEgMTQ5LjVDMjQ4LjYgMTI2LjIgMjgyLjcgMTEyIDMyMCAxMTJjNzkuNSAwIDE0NCA2NC41IDE0NCAxNDRjMCAyNC45LTYuMyA0OC4zLTE3LjQgNjguN0w0MDggMjk0LjVjOC40LTE5LjMgMTAuNi00MS40IDQuOC02My4zYy0xMS4xLTQxLjUtNDcuOC02OS40LTg4LjYtNzEuMWMtNS44LS4yLTkuMiA2LjEtNy40IDExLjdjMi4xIDYuNCAzLjMgMTMuMiAzLjMgMjAuM2MwIDEwLjItMi40IDE5LjgtNi42IDI4LjNsLTkwLjMtNzAuOHpNMzczIDM4OS45Yy0xNi40IDYuNS0zNC4zIDEwLjEtNTMgMTAuMWMtNzkuNSAwLTE0NC02NC41LTE0NC0xNDRjMC02LjkgLjUtMTMuNiAxLjQtMjAuMkw4My4xIDE2MS41QzYwLjMgMTkxLjIgNDQgMjIwLjggMzQuNSAyNDMuN2MtMy4zIDcuOS0zLjMgMTYuNyAwIDI0LjZjMTQuOSAzNS43IDQ2LjIgODcuNyA5MyAxMzEuMUMxNzQuNSA0NDMuMiAyMzkuMiA0ODAgMzIwIDQ4MGM0Ny44IDAgODkuOS0xMi45IDEyNi4yLTMyLjVMMzczIDM4OS45eiIvPjwvc3ZnPg==";
-            const imgSrcEyeOpened =
-                "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NzYgNTEyIj48IS0tIUZvbnQgQXdlc29tZSBGcmVlIDYuNS4yIGJ5IEBmb250YXdlc29tZSAtIGh0dHBzOi8vZm9udGF3ZXNvbWUuY29tIExpY2Vuc2UgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbS9saWNlbnNlL2ZyZWUgQ29weXJpZ2h0IDIwMjQgRm9udGljb25zLCBJbmMuLS0+PHBhdGggZD0iTTI4OCAzMmMtODAuOCAwLTE0NS41IDM2LjgtMTkyLjYgODAuNkM0OC42IDE1NiAxNy4zIDIwOCAyLjUgMjQzLjdjLTMuMyA3LjktMy4zIDE2LjcgMCAyNC42QzE3LjMgMzA0IDQ4LjYgMzU2IDk1LjQgMzk5LjRDMTQyLjUgNDQzLjIgMjA3LjIgNDgwIDI4OCA0ODBzMTQ1LjUtMzYuOCAxOTIuNi04MC42YzQ2LjgtNDMuNSA3OC4xLTk1LjQgOTMtMTMxLjFjMy4zLTcuOSAzLjMtMTYuNyAwLTI0LjZjLTE0LjktMzUuNy00Ni4yLTg3LjctOTMtMTMxLjFDNDMzLjUgNjguOCAzNjguOCAzMiAyODggMzJ6TTE0NCAyNTZhMTQ0IDE0NCAwIDEgMSAyODggMCAxNDQgMTQ0IDAgMSAxIC0yODggMHptMTQ0LTY0YzAgMzUuMy0yOC43IDY0LTY0IDY0Yy03LjEgMC0xMy45LTEuMi0yMC4zLTMuM2MtNS41LTEuOC0xMS45IDEuNi0xMS43IDcuNGMuMyA2LjkgMS4zIDEzLjggMy4yIDIwLjdjMTMuNyA1MS4yIDY2LjQgODEuNiAxMTcuNiA2Ny45czgxLjYtNjYuNCA2Ny45LTExNy42Yy0xMS4xLTQxLjUtNDcuOC02OS40LTg4LjYtNzEuMWMtNS44LS4yLTkuMiA2LjEtNy40IDExLjdjMi4xIDYuNCAzLjMgMTMuMiAzLjMgMjAuM3oiLz48L3N2Zz4=";
-            toggleIcon.addEventListener("click", function () {
-                const passwordInput = document.getElementById("staticrypt-password");
-                if (passwordInput.type === "password") {
-                    passwordInput.type = "text";
-                    toggleIcon.src = imgSrcEyeOpened;
-                    toggleIcon.alt = templateToggleAltHide;
-                    toggleIcon.title = templateToggleAltHide;
-                } else {
-                    passwordInput.type = "password";
-                    toggleIcon.src = imgSrcEyeClosed;
-                    toggleIcon.alt = templateToggleAltShow;
-                    toggleIcon.title = templateToggleAltShow;
-                }
-            });
-
-            // handle password form submission
-            document.getElementById("staticrypt-form").addEventListener("submit", async function (e) {
-                e.preventDefault();
-
-                const password = document.getElementById("staticrypt-password").value,
-                    isRememberChecked = document.getElementById("staticrypt-remember").checked;
-
-                const { isSuccessful } = await staticrypt.handleDecryptionOfPage(password, isRememberChecked);
-
-                if (!isSuccessful) {
-                    alert(templateError);
-                }
-            });
-        </script>
-    </body>
-</html>
+@media print{.tw,.l1{display:none}}
+.rf{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);margin:0}.mp{grid-template-columns:1.6fr 1fr auto;margin:0}.mp>div .pl{width:100%}
+.agd{flex:1;display:flex;flex-direction:column;justify-content:space-between}.og.tres{--n:3}.jt{gap:0 1.4rem}
+.bx>h2 input[type=text]{border:0;height:1.4rem;line-height:1.4rem;min-width:0}.bx>h2 .cd{flex:0 0 7rem;width:7rem;border-bottom:1px solid var(--bd)}.bx>h2 .ct{flex:1}
+input::placeholder{color:var(--soft);opacity:.7}input[disabled]{opacity:.45}
+@media(max-width:719px){.mp{grid-template-columns:minmax(0,1fr)}.jt{grid-template-columns:minmax(0,1fr)}}
+.dia4 .fz .ps{flex-wrap:nowrap}.dia4 .fz .pl:not(:only-child){font-size:.6rem;padding:.1rem .15rem;min-width:0}
+@media(max-width:719px){.dia4 .fz .pl:not(:only-child){font-size:.78rem}.cal .cab i{display:none}.pl.x{white-space:normal}.g2.p .pl{white-space:normal}}
+@media(max-width:379px){.og.n3{--n:2!important}.og label{font-size:.74rem;gap:.35rem}}
+.cab i{font-style:normal}
+@media(max-width:719px){.r:has(.og){flex-wrap:wrap;gap:0}.r .og{flex:1 0 100%}}
+@supports(height:100dvh){html{--vh:100dvh}}
+.li{display:flex;gap:.7rem;padding:.3rem 0;border-bottom:1px solid var(--line);min-height:2.1rem;align-items:center;line-height:1.25}.li b{font:400 1.1rem Lora,serif;color:var(--t);width:1.6rem;flex:none}
+.cols{display:grid;gap:.7rem}.cols>.col{min-width:0}.cols .g,.cols .fz,.cols .cop,.cols .ic,.cols .tb{margin-bottom:0}.cols .cop{margin-top:0}
+.um{margin-bottom:.7rem}.um>.bx{margin:0}
+.cheia{min-height:calc(var(--vh) - var(--alto,14.2rem));margin-bottom:0}
+.sm>.bx:last-child{margin-bottom:0}
+.m-t{--s:1.55rem}.m-t .cal{--fora:24rem}.m-t .ic{row-gap:1.1rem;margin-bottom:.9rem}.m-t .dia4 .fz .pl:only-child{font-size:.66rem}.m-t .dd{grid-template-columns:5fr 7fr}.m-t .cp{display:flow-root}
+.m-t .cp.u>.g.g2:only-child{grid-template-columns:repeat(2,minmax(0,1fr))}.m-t .tudo{grid-column:1/-1}
+.m-t .mini .cg>*{height:1.9rem}
+.m-w{font-size:clamp(14px,1.28vw,17px)}
+.m-w header{display:grid;grid-template-columns:auto auto 1fr;align-items:center;column-gap:1.2rem;padding-right:9rem;margin-bottom:.8rem;min-height:3.4rem}
+.m-w .l1{grid-row:1/3;margin:0}.m-w .l2{min-height:0;margin:0;padding:0;grid-column:2/4;gap:1.2rem}.m-w .sub{grid-column:2/4;margin:0;min-height:0}.m-w h1{font-size:1.75rem;line-height:1.2;margin:0}
+.m-w .cols,.m-w .cp.u>.g:only-child{min-height:calc(var(--vh) - 7rem)}
+.m-w .cp.d{columns:2;column-gap:.8rem}.m-w .cp.d>*{break-inside:avoid}.m-w .cp.d>h3{break-after:avoid}
+.m-w .tl,.m-w .lt{display:grid;gap:.8rem;align-items:start}.m-w .tl{grid-template-columns:2.3fr 1fr}.m-w .lt{grid-template-columns:1fr 2fr}
+.m-w .tl .g,.m-w .lt .g4{grid-template-columns:minmax(0,1fr)}.m-w .tl .g3.p{grid-template-columns:repeat(3,minmax(0,1fr))}
+.m-w .tl .g3.p .pl{padding:.2rem .3rem}.m-w .projs{grid-column:2}
+.m-w .c2{grid-template-columns:repeat(2,minmax(0,1fr))}.m-w .c3{grid-template-columns:repeat(3,minmax(0,1fr))}.m-w .c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.m-w .ms{grid-template-columns:minmax(0,1fr) 17rem}.m-w .cal{--fora:9.9rem;margin:0}.m-w .pn{grid-template-columns:1fr 1.12fr}.m-w .pn .g .col>.bx{flex:1}.m-w .pn .g .col>.bx .co{justify-content:space-evenly}.m-w .pn .g h2{font-size:.78rem;padding:.2rem .6rem}.m-w .pn .ic{flex:1;align-content:space-evenly}
+.m-w .ano{grid-template-columns:repeat(4,minmax(0,1fr))}.m-w .mini{padding-bottom:.2rem}.m-w .mini .cg{flex:1;padding-top:.1rem}.m-w .mini .cg>*{height:auto;min-height:1.62rem}.m-w .mini .cg>i{min-height:1.2rem}.m-w .mini a.f span,.m-w .mini a.c span{width:1.55rem;height:1.55rem}
+.m-w .cp.u>.g2:only-child{grid-template-columns:repeat(4,minmax(0,1fr))}.m-w .cp.u>.g .co{--s:1.62rem}
+.m-w .sm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;min-height:calc(var(--vh) - 7rem)}.m-w .sm>.bx{margin:0}
+.m-w .dia4{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr;--s:1.6rem}.m-w .dia4>div{grid-row:1/3}.m-w .dia4>div:first-child{grid-row:1}.m-w .dia4>.an{grid-row:2;grid-column:1}
+.m-w .dia4>.fz{grid-row:3;grid-column:1/-1;align-self:end;display:grid;grid-template-columns:auto 1fr auto;column-gap:.8rem;align-items:center;padding:.35rem .6rem;font-size:0}.m-w .dia4 .fz strong{grid-row:1}.m-w .dia4 .fz em{grid-column:2;grid-row:1}.m-w .dia4 .fz em+em{grid-column:1/3;grid-row:2}.m-w .dia4 .fz .ps{grid-column:3;grid-row:1/3;margin:0;padding:0}.m-w .dia4 .fz .pl,.m-w .dia4 .fz .pl:not(:only-child){font-size:.72rem;padding:.1rem .7rem}
+.m-w .cheia{--alto:10.2rem}.m-w .hm{grid-template-columns:7.5rem 1fr}.m-w .fz{min-height:6rem}.m-w .fz .ps{padding-top:.3rem}
+.m-w .cp.d .jt{grid-template-columns:minmax(0,1fr)}.m-w .cp.d .ce{grid-template-columns:3.4rem 6.6rem 1fr auto auto;padding-left:.7rem}
+.m-w{--s:1.62rem}.m-w .tw{width:2.4rem}.m-w .tabs{gap:.2rem;padding:4.2rem 0 .5rem}.m-w .tabs a{font-size:.65rem}
+.m-w .l1 .pl{padding-left:.95rem;padding-right:.95rem}.m-w h1{white-space:nowrap}.m-w .pl.x{white-space:normal;padding:.2rem .6rem}
+.m-w .tl{grid-template-rows:auto 1fr}.m-w .tl>.tb{grid-row:1/3;margin:0}.m-w .tl>.bx{align-self:stretch;margin:0}.m-w .tl>.g{margin:0}.m-w .tl>.bx:last-child:nth-child(2){grid-row:1/3}
+.m-w .cheia .co>div:has(>.r){columns:2;column-gap:1.6rem}.m-w .cheia .r{break-inside:avoid}
+.m-w .cp.d>.g3>.bx>h2{font-size:.7rem;padding:.2rem .4rem}
+.m-w .cp.d .og{display:flex;flex-wrap:wrap;gap:0 .8rem}.m-w .og label{white-space:nowrap}.m-w .c4 .og.tres{--n:2}.m-w .og.tres label,.m-w .op label{font-size:.76rem;gap:.35rem}.m-w .op{gap:0 .55rem}
+.m-w .c3 .fz,.m-w .c4 .fz{min-height:4.8rem;padding:.4rem .5rem}
+@media(max-height:520px){.m-t .folha{padding-right:max(1rem,env(safe-area-inset-right))}}
+@media(max-height:520px) and (min-width:720px){.tw{position:fixed;top:auto;left:0;bottom:0;width:auto;z-index:5;background:#fdf8f2f2;border-top:1px solid #eadfd3;padding:.3rem 0}.tabs{position:static;flex-direction:row;height:auto;overflow-x:auto;padding:0 max(.8rem,env(safe-area-inset-left));scrollbar-width:none}.tabs a{writing-mode:horizontal-tb;flex:1 0 auto;border-radius:.6rem;min-height:2.3rem;padding:0 .7rem}.folha{padding:1rem max(1rem,env(safe-area-inset-right)) 4rem max(1rem,env(safe-area-inset-left))}}
+.m-w .c3{--s:1.47rem}.m-t .dd{--s:1.42rem}.m-t .dia4{--s:1.44rem}
+</style></head><body><noscript>Ative o JavaScript para usar o planner.</noscript>
+<script>
+'use strict';
+const KEY='planner2027',ANO=2027;
+const MES='Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split(' ');
+const SEM='Domingo Segunda-feira Terça-feira Quarta-feira Quinta-feira Sexta-feira Sábado'.split(' ');
+const S7=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+/* cores: [base, texto]; os tons claros são misturas da base com branco, como no PDF */
+const COR={rosa:['c98b94','855c62'],azul:['80b6d9','54788f'],salvia:['97af92','647360'],pessego:['efad85','9e7358'],coral:['e58673','97584c'],turquesa:['4fafb1','347374'],oliva:['8a9155','5b6038'],amarelo:['e9c86c','9a8547'],lilas:['b496c5','776281'],terra:['c2714f','804b34'],perivinca:['9c97cc','676487']};
+const CM=['azul','lilas','salvia','coral','rosa','amarelo','turquesa','terra','pessego','perivinca','oliva','coral'];
+const CD=['rosa','oliva','coral','terra','salvia','perivinca','azul'];
+const FER={'01-01':'Confraternização Universal','03-26':'Sexta-feira Santa','04-21':'Tiradentes','05-01':'Dia do Trabalho','09-07':'Independência','10-12':'N. Sra. Aparecida','11-02':'Finados','11-15':'Proclamação da República','11-20':'Consciência Negra','12-25':'Natal'};
+const DAT={'02-08':'Carnaval (facultativo)','02-09':'Carnaval (facultativo)','02-10':'Cinzas (facultativo)','03-08':'Dia da Mulher','03-28':'Páscoa','05-09':'Dia das Mães','05-27':'Corpus Christi (facultativo)','06-12':'Dia dos Namorados','08-08':'Dia dos Pais','10-15':'Dia do Professor','12-24':'Véspera de Natal','12-31':'Véspera de Ano-Novo'};
+const FE=[["Oxalá","Orixá",["Associado à criação, à paz e à fé. Em muitas casas de Umbanda é relacionado a Jesus pelo sincretismo.","Serenidade, paciência e confiança; o convite a agir com calma e retidão.","Epa Babá! (pode variar entre casas)","Pano branco, vela branca, pomba como símbolo da paz.","Céu aberto, ar, montes e a luz do dia.","Branco (pode variar).","Onde posso levar mais paz hoje?","Alguns minutos de silêncio, respirando devagar e agradecendo pela vida.","Pai Oxalá, que a tua paz repouse sobre os meus pensamentos. Dá-me paciência no caminho e clareza para escolher o bem."],[["12-25","Data do Natal, ligada a Oxalá pela associação popular com o nascimento de Jesus."]]],["Iemanjá","Orixá",["Reverenciada como mãe das águas salgadas, ligada ao acolhimento e à maternidade.","Cuidado, pertencimento e renovação das emoções.","Odoyá! (pode variar entre casas)","Conchas, estrela-do-mar, espelho d'água, flores claras.","O mar e suas marés.","Azul-claro, branco e prata (variam).","O que preciso acolher em mim?","Ouvir o som do mar ou contemplar um copo de água em silêncio.","Mãe Iemanjá, acolhe o que em mim está agitado. Que as tuas águas me ensinem a fluir, cuidar e recomeçar."],[["02-02","Festa popular ligada a Nossa Senhora dos Navegantes e das Candeias."],["08-15","Associação alternativa, ligada a Nossa Senhora da Glória, usada em algumas regiões."]]],["Xangô","Orixá",["Orixá associado à justiça, ao equilíbrio e à firmeza.","Honestidade, responsabilidade e decisões ponderadas.","Kaô Kabecilê! (pode variar entre casas)","Machado duplo (oxé), pedra, balança.","Pedreiras, rochas e trovões.","Marrom; vermelho e branco em algumas tradições.","Tenho sido justa comigo e com os outros?","Segurar uma pedra e refletir sobre uma decisão com calma.","Pai Xangô, dá firmeza aos meus passos e equilíbrio ao meu julgamento. Que eu saiba ouvir antes de decidir."],[["06-24","Dia de São João, associado a Xangô em muitas casas."],["06-29","Dia de São Pedro, associação alternativa."],["09-30","Dia de São Jerônimo, associação alternativa bastante difundida."]]],["Ogum","Orixá",["Orixá dos caminhos, do trabalho, do ferro e das lutas.","Coragem, disciplina e iniciativa para abrir caminhos.","Ogunhê! (pode variar entre casas)","Espada, ferramentas de ferro, espada-de-são-jorge.","Estradas, caminhos e metais da terra.","Vermelho; azul-escuro ou verde em outras tradições.","Qual passo corajoso posso dar agora?","Antes de começar uma tarefa difícil, firmar o pensamento por um minuto.","Pai Ogum, acompanha os meus caminhos. Que a coragem seja prudente, o trabalho seja digno e a luta nunca me endureça."],[["04-23","Dia de São Jorge, a associação popular mais conhecida no Sudeste."]]],["Oxóssi","Orixá",["Orixá caçador, ligado às matas, à fartura e ao conhecimento.","Foco, busca de sabedoria e provisão com respeito.","Okê Arô! (pode variar entre casas)","Arco e flecha (ofá), folhas, penas.","As florestas e sua abundância.","Verde; azul-turquesa em algumas tradições.","Qual é o meu alvo nesta semana?","Caminhar entre árvores ou cuidar de uma planta com atenção.","Pai Oxóssi, aponta-me a direção certa. Que eu busque conhecimento, cuide do que tenho e reparta a fartura."],[["01-20","Dia de São Sebastião, associado a Oxóssi especialmente no Sudeste; também lembrado com os Caboclos."]]],["Ibeji e Erês","Orixá gêmeo (Ibeji) e linha das crianças (Erês)",["Ibeji é o Orixá dos gêmeos; os Erês, na Umbanda, são espíritos que se apresentam como crianças. Não são a mesma coisa, embora sejam celebrados juntos.","Alegria, pureza, leveza e verdade.","Oni Ibejada! (pode variar entre casas)","Brinquedos, doces, fitas coloridas.","Jardins, flores e brincadeira ao ar livre.","Rosa e azul; muitas cores.","O que me devolve a alegria simples?","Fazer algo leve e divertido com presença.","Ibejada, tragam leveza ao meu coração. Que eu não perca a capacidade de sorrir, aprender e perdoar."],[["09-27","Festa popular de São Cosme e São Damião, com partilha de doces."]]],["Pretos-Velhos","Linha de trabalho (entidades)",["Entidades que se apresentam como anciãos e anciãs, lembrando a ancestralidade africana e a resistência à escravidão.","Humildade, escuta, cura e sabedoria da experiência.","Adorei as Almas! (pode variar entre casas)","Terço, banquinho, ervas, café.","Ervas, terra e sombra das árvores.","Preto e branco (variam).","Que conselho a paciência me daria?","Tomar um café em silêncio, lembrando quem veio antes.","Vovôs e Vovós, ensinai-me a ouvir com calma. Que a humildade guie minhas palavras e a fé sustente meus dias."],[["05-13","Data da abolição da escravidão (1888), lembrada em muitas casas como dia dos Pretos-Velhos."]]],["Oxum","Orixá",["Orixá das águas doces, ligada ao amor, à fertilidade e à prosperidade.","Autoestima, delicadeza, afeto e cuidado.","Ora iê iê ô! (pode variar entre casas)","Espelho (abebé), flores amarelas, objetos dourados.","Rios e cachoeiras.","Amarelo e dourado; azul em algumas casas.","Como posso me tratar com mais carinho?","Um momento de autocuidado feito sem pressa.","Mãe Oxum, que tuas águas doces lavem o meu olhar. Ensina-me a me amar e a amar com verdade."],[["07-16","Dia de Nossa Senhora do Carmo, associada a Oxum em algumas regiões."],["10-12","Dia de Nossa Senhora Aparecida, associação muito difundida."],["12-08","Dia de Nossa Senhora da Conceição, associação alternativa."]]],["Iansã","Orixá",["Também chamada Oyá, ligada aos ventos, às tempestades e às transformações.","Coragem para mudar e força para se mover.","Eparrei! (pode variar entre casas)","Leque, eruexim, raio.","Ventos, tempestades e bambuzais.","Amarelo, vermelho ou coral (variam).","O que o vento precisa levar?","Sentir o vento e nomear uma mudança desejada.","Mãe Iansã, sopra para longe o que me paralisa. Que eu atravesse as mudanças com coragem e respeito."],[["12-04","Dia de Santa Bárbara, protetora popular contra raios e tempestades."]]],["Nanã","Orixá",["Orixá anciã, ligada ao barro primordial, à memória e aos ciclos.","Maturidade, paciência e respeito pelo tempo.","Saluba Nanã! (pode variar entre casas)","Ibiri, barro, flores lilases.","Lama, pântanos, lagos e chuva mansa.","Lilás e roxo (variam).","O que pede tempo para amadurecer?","Recordar com gratidão uma mulher mais velha da minha história.","Vó Nanã, ensina-me o tempo das coisas. Que eu honre minha história e encerre ciclos com serenidade."],[["07-26","Dia de Santa Ana, avó de Jesus na tradição católica, daí a associação."]]],["Obaluaiê","Orixá",["Ligado à terra, à saúde, à doença e à transformação. Muitas tradições o entendem como um aspecto jovem de Omolu; outras os distinguem.","Cura, respeito à vida e passagem de um estado a outro.","Atotô! (pode variar entre casas)","Palha da costa, xaxará, pipoca.","A terra que transforma.","Preto e branco; violeta em algumas casas.","Do que preciso me recuperar com cuidado?","Um momento de silêncio pela saúde de quem precisa (sem substituir o cuidado médico).","Pai Obaluaiê, ampara quem sofre. Que eu cuide do corpo e do espírito e respeite o tempo da cura."],[["08-16","Dia de São Roque, santo ligado à proteção dos doentes."]]],["Omolu","Orixá",["Senhor da terra, associado à cura e aos ciclos de vida e morte. Ver também Obaluaiê.","Encerramentos, humildade e renovação.","Atotô! (pode variar entre casas)","Palha da costa, terra, pipoca.","Terra e calor do solo.","Preto, branco e vermelho (variam).","O que posso encerrar com respeito?","Lembrar os que partiram, em oração.","Pai Omolu, guarda as almas e consola quem sente saudade. Que todo fim encontre respeito e todo recomeço, amparo."],[["11-02","Dia de Finados, ligado à memória das almas."]]],["Oxumarê","Orixá",["Associado ao arco-íris e à serpente, símbolos de movimento e continuidade.","Renovação, ciclos e beleza da mudança.","Arroboboi! (pode variar entre casas)","Arco-íris, serpente.","Arco-íris, chuva e sol.","As cores do arco-íris; amarelo e verde em algumas casas.","Que ciclo está se renovando?","Observar as cores do dia e escolher uma intenção.","Oxumarê, que eu não tema os ciclos. Pinta de esperança o que recomeça em mim."],[["08-24","Dia de São Bartolomeu, associação popular."]]],["Ossaim","Orixá",["Orixá das folhas e do saber das ervas.","Conhecimento, preservação e respeito à natureza.","Ewê ô! (pode variar entre casas)","Folhas, ramos, a lança de várias pontas com um pássaro.","Matas e plantas.","Verde e branco.","O que a natureza tem me ensinado?","Cuidar de uma planta e agradecer pelas folhas.","Pai Ossaim, guardião das folhas, ensina-me a colher com respeito e a preservar o que dá vida."],[["10-05","Dia de São Benedito, associação usada em alguns calendários."]]],["Obá","Orixá",["Orixá guerreira ligada às águas revoltas, à firmeza e à verdade.","Determinação, lealdade a si mesma e discernimento.","Obá xirê! (pode variar entre casas)","Escudo, espada.","Águas turbulentas e a terra firme.","Vermelho, coral ou magenta (variam).","Onde preciso ser fiel a mim?","Escrever uma verdade que quero sustentar.","Mãe Obá, firma os meus pés na verdade. Que eu tenha força sem perder a ternura."],[["05-30","Dia de Santa Joana d'Arc, associação popular pela imagem guerreira."]]],["Egunitá","Orixá (sobretudo na Umbanda Sagrada)",["Presente principalmente na vertente da Umbanda Sagrada, ligada ao fogo purificador. Nem toda casa a cultua.","Purificação, equilíbrio e justiça.","Kali yê! (pode variar entre casas)","Fogo, chama de vela.","O fogo.","Laranja e vermelho.","O que desejo transformar?","Observar, com segurança, uma chama e mentalizar renovação.","Mãe Egunitá, que a tua chama ilumine o que precisa mudar e aqueça o que deve permanecer."],[["05-24","Dia de Santa Sara Kali, associação usada em calendários populares."]]],["Exu","Orixá e também linha de entidades (Guardiões)",["O Orixá Exu, mensageiro e senhor das encruzilhadas, difere das entidades Exu que trabalham na Umbanda como guardiões. Nenhum deles é o diabo cristão.","Comunicação, limites, proteção e movimento.","Laroyê! (pode variar entre casas)","Tridente, chave, encruzilhada.","Caminhos e encruzilhadas.","Preto e vermelho.","Que limite preciso colocar?","Pedir clareza na comunicação antes de uma conversa importante.","Laroyê! Que os meus caminhos sejam guardados, minha palavra seja responsável e meus limites, respeitados."],[["06-13","Dia de Santo Antônio, associação presente em algumas tradições."]]],["Pombagiras","Entidades (linha feminina dos Guardiões)",["Entidades femininas ligadas à autonomia, à proteção e às emoções. Merecem ser vistas sem estereótipos.","Amor-próprio, liberdade com responsabilidade e verdade.","Laroyê, Pombagira! (pode variar entre casas)","Rosas vermelhas, leque.","Encruzilhadas e a noite.","Vermelho e preto.","Onde posso retomar meu poder de escolha?","Um momento para afirmar o próprio valor.","Laroyê! Que eu reconheça o meu valor, escolha com lucidez e respeite a mim e ao outro."],[["","Esta lista não traz uma data para esta linha. Consulte a sua casa e anote abaixo."]]],["Caboclos","Linha de trabalho (entidades)",["Entidades que se apresentam como indígenas, ligadas às matas e à orientação.","Firmeza, simplicidade, cura e respeito à terra.","Okê Caboclo! (pode variar entre casas)","Penas, ervas, arco.","Matas, rios e pedras.","Verde (varia).","Que força simples me sustenta?","Caminhada atenta, agradecendo aos povos originários.","Caboclos, ensinai-me a firmeza das árvores e o respeito pela terra e por seus povos."],[["01-20","Lembrados junto a Oxóssi no dia de São Sebastião."]]],["Baianos","Linha de trabalho (entidades)",["Entidades alegres e francas, ligadas à cultura popular e à superação.","Bom humor, resiliência e solidariedade.","É da Bahia! (pode variar entre casas)","Coco, fitas, chapéu.","Sol, coqueirais e terra.","Amarelo e laranja (variam).","Como posso enfrentar isso com leveza?","Ouvir uma música que traga alegria e gratidão.","Salve os Baianos! Que a alegria me ajude a desatar os nós e a seguir sem perder a esperança."],[["","Esta lista não traz uma data para esta linha. Consulte a sua casa e anote abaixo."]]],["Boiadeiros","Linha de trabalho (entidades)",["Entidades que se apresentam como vaqueiros e sertanejos.","Persistência, condução e proteção.","Xetruá! (pode variar entre casas)","Laço, chapéu de couro, berrante.","Campos e sertão.","Marrom e amarelo (variam).","O que preciso conduzir com constância?","Organizar uma pendência antiga com firmeza.","Salve os Boiadeiros! Que eu conduza minha vida com constância e não desista no meio da travessia."],[["","Esta lista não traz uma data para esta linha. Consulte a sua casa e anote abaixo."]]],["Linha do Oriente","Linha espiritual",["Linha que reúne entidades associadas a saberes orientais e à cura; sua composição varia muito entre casas.","Estudo, serenidade e cuidado.","Salve o Povo do Oriente! (pode variar entre casas)","Luz, incenso, cristais.","Ar e luz.","Amarelo, branco ou outras.","O que o silêncio me mostra?","Meditação breve com respiração tranquila.","Povo do Oriente, inspirai-me serenidade, discernimento e compaixão no cuidado comigo e com os outros."],[["","Esta lista não traz uma data para esta linha. Consulte a sua casa e anote abaixo."]]]];
+const CFE=['perivinca','azul','terra','coral','salvia','rosa','oliva','amarelo','coral','lilas','terra','oliva','turquesa','salvia','rosa','pessego','terra','coral','oliva','amarelo','terra','lilas'];
+const iFe=n=>FE.findIndex(e=>e[0]===n);
+const CEL={'01-20':['Oxóssi e Caboclos','Oxóssi'],'02-02':['Iemanjá'],'04-23':['Ogum'],'05-13':['Pretos-Velhos'],'05-24':['Egunitá'],'05-30':['Obá'],'06-13':['Exu'],'06-24':['Xangô'],'06-29':['Xangô (alternativa)','Xangô'],'07-16':['Oxum'],'07-26':['Nanã'],'08-15':['Iemanjá (alternativa)','Iemanjá'],'08-16':['Obaluaiê'],'08-24':['Oxumarê'],'09-27':['Ibeji e Erês'],'09-30':['Xangô (alternativa)','Xangô'],'10-05':['Ossaim'],'10-12':['Oxum'],'11-02':['Omolu e Almas','Omolu'],'11-15':['Dia Nacional da Umbanda',''],'12-04':['Iansã'],'12-08':['Oxum (alternativa)','Oxum'],'12-25':['Oxalá']};
+const rotaCel=md=>{const c=CEL[md],n=c[1]===undefined?c[0]:c[1];return n?'fe/'+iFe(n)+'/b':'umbanda'};
+/* por dia da semana, a partir de domingo: título, saudação, reflexão, guias */
+const FIRM=[['Ibeji e Erês','Oni Ibejada!','Leveza, alegria e descanso.',['Ibeji e Erês']],['Pretos-Velhos','Adorei as Almas!','Começo a semana com humildade e escuta.',['Pretos-Velhos']],['Ogum','Ogunhê!','Coragem e disciplina para abrir caminhos.',['Ogum']],['Xangô e Iansã','Kaô Kabecilê! Eparrei!','Justiça para decidir, vento para mudar.',['Xangô','Iansã']],['Oxóssi','Okê Arô!','Foco no alvo e gratidão pela fartura.',['Oxóssi']],['Oxalá','Epa Babá!','Paz no pensamento e no gesto.',['Oxalá']],['Iemanjá, Oxum e Nanã','Odoyá! Ora iê iê ô! Saluba!','As águas acolhem, adoçam e ensinam o tempo.',['Iemanjá','Oxum','Nanã']]];
+
+/* ---------- dados ---------- */
+let S={days:{},habits:['Beber água','Movimentar o corpo'],f:{}};
+function arruma(o){ // aceita também os dados da versão anterior do site
+  o=Object.assign({days:{},habits:['Beber água','Movimentar o corpo'],f:{}},o);
+  for(const k in o.days){const d=o.days[k];if(!d||typeof d!=='object'){delete o.days[k];continue}
+    if(typeof d.act==='string')d.act=d.act?[d.act]:[];
+    if(typeof d.grat==='string'){const l=d.grat.split('\n').filter(x=>x.trim());d.grat=l.length>3?[l[0],l[1],l.slice(2).join(' ')]:l}}
+  return o}
+try{S=arruma(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+let tm,sujo=false,avisou=false;
+function grava(){clearTimeout(tm);if(!sujo)return true;
+  try{localStorage.setItem(KEY,JSON.stringify(S));sujo=false;avisou=false;return true}
+  catch(e){if(!avisou){avisou=true;alert('Não consegui salvar: o espaço do navegador para este site está cheio ou bloqueado. Baixe uma cópia no Dashboard antes de fechar.')}return false}}
+function save(){sujo=true;clearTimeout(tm);tm=setTimeout(grava,300)}
+addEventListener('pagehide',grava);document.addEventListener('visibilitychange',()=>{if(document.hidden)grava()});
+addEventListener('storage',e=>{if(e.key===KEY&&e.newValue&&!sujo){try{S=arruma(JSON.parse(e.newValue));render(true)}catch(x){}}});
+/* referência a um valor guardado: R('days','2027-01-05','pri',0) */
+const R=(...p)=>({get:()=>p.reduce((o,k)=>o==null?undefined:o[k],S),
+  set(v){let o=S;p.slice(0,-1).forEach((k,i)=>{if(o[k]==null||typeof o[k]!=='object')o[k]=typeof p[i+1]==='number'?[]:{};o=o[k]});
+    const k=p[p.length-1];if((v===''||v===false||v==null)&&!Array.isArray(o))delete o[k];else o[k]=v;save()}});
+/* formato da tela: c = celular, t = tablet em pé, w = tela deitada (tablet ou computador), w x = larga */
+let modo='';const medeModo=()=>{const{clientWidth:l,clientHeight:a}=document.documentElement;return l<720?'c':l>=960&&l>a?(l>=1360?'w x':'w'):'t'};
+const deitado=()=>modo[0]==='w';
+const cols=(cls,...cs)=>h('div',{cls:'cols '+cls},cs.map(c=>col(c)));
+let pag='';                              // prefixo das chaves da página aberta
+const F=k=>R('f',pag+'/'+k);
+
+/* ---------- datas ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const D=(m,d)=>new Date(ANO,m,d,12);
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const deIso=s=>{const a=s.split('-');return new Date(+a[0],a[1]-1,+a[2],12)};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
+const dm=d=>p2(d.getDate())+'/'+p2(d.getMonth()+1);
+const seg=d=>add(d,-((d.getDay()+6)%7));
+const clamp=d=>d<D(0,1)?D(0,1):d>D(11,31)?D(11,31):d;
+const hoje=()=>clamp(new Date());const eHoje=d=>iso(d)===iso(new Date());
+const nd=m=>new Date(ANO,m+1,0).getDate();
+function isoSem(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7));return[Math.ceil(((t-Date.UTC(t.getUTCFullYear(),0,1))/864e5+1)/7),t.getUTCFullYear()]}
+const eventos=d=>{const k=iso(d).slice(5);return d.getFullYear()!==ANO?[]:[[FER[k],'f'],[DAT[k],''],[CEL[k]&&CEL[k][0],'c']].filter(e=>e[0])};
+
+/* ---------- peças ---------- */
+function h(t,p,...k){const e=document.createElement(t);for(const a in p||{}){const v=p[a];if(v==null||v===false)continue;if(a==='cls')e.className=v;else if(a==='css')e.style.cssText=v;else if(a in e)e[a]=v;else e.setAttribute(a,v)}
+  e.append(...k.flat(9).filter(x=>x!=null&&x!==false));return e}
+const svg=(s,vb,cls)=>{const t=document.createElement('template');t.innerHTML='<svg viewBox="'+vb+'" aria-hidden="true"'+(cls?' class="'+cls+'"':'')+'>'+s+'</svg>';return t.content.firstChild};
+const EST='<path d="M12 1.5l3.1 6.9 7.4.8-5.5 5 1.5 7.4L12 17.8l-6.5 3.8L7 14.2l-5.5-5 7.4-.8z"/>';
+const est=()=>svg(EST,'0 0 24 24','st');
+const pl=(t,r,c,x)=>h('a',{cls:'pl'+(c?' c-'+c:'')+(x?' '+x:''),href:'#'+r},t);
+const bt=(t,f,c,x)=>h('button',{type:'button',cls:'pl'+(c?' c-'+c:'')+(x?' '+x:''),onclick:f},t);
+const ps=(...k)=>h('div',{cls:'ps'},k);
+const g=(n,...k)=>h('div',{cls:'g g'+n},k);
+const col=(...k)=>h('div',{cls:'col'},k);
+const bx=(c,t,...k)=>h('section',{cls:'bx c-'+c},h('h2',{},t),h('div',{cls:'co'},k));
+const mais=(e,c)=>(e.classList.add(...c.split(' ')),e);
+const faixa=(c,t)=>h('h2',{cls:'faixa c-'+c},t);
+function inp(r,rot){return h('input',{type:'text',value:r.get()??'',ariaLabel:rot,autocomplete:'off',enterkeyhint:'next',oninput:e=>r.set(e.target.value)})}
+function chk(r,rot){return h('input',{type:'checkbox',checked:!!r.get(),ariaLabel:rot,onchange:e=>r.set(e.target.checked)})}
+function area(r,n,rot,cls='pt'){const t=h('textarea',{cls,rows:n,value:r.get()??'',ariaLabel:rot,oninput:e=>{r.set(e.target.value);cresce(t)}});return t}
+function cresce(t){if(!t.closest('.dc')&&t.scrollHeight>t.clientHeight+2)t.style.minHeight=t.scrollHeight+'px'}
+const lin=(c,t,k,n)=>bx(c,t,area(F(k),n,t));
+const pon=(c,t,k,n)=>bx(c,t,h('div',{css:'height:.5rem;flex:none'}),area(F(k),n,t,'dt'));
+const num=(rf,n,rot)=>Array.from({length:n},(_,i)=>h('div',{cls:'r'},h('b',{},i+1),inp(rf(i),rot+' '+(i+1))));
+/* lista com caixinha; as que crescem ganham uma linha nova quando a última é usada */
+function chs(rt,ro,n,rot,cresceLista){const box=h('div',{});let q=0;
+  const nova=()=>{const i=q++,l=inp(rt(i),rot+' '+(i+1));if(cresceLista)l.addEventListener('input',()=>{if(i===q-1&&l.value)nova()});box.append(h('div',{cls:'r'},chk(ro(i),'Feito: '+rot+' '+(i+1)),l))};
+  while(q<n)nova();return box}
+const cks=(c,t,k,n)=>bx(c,t,chs(i=>F(k+i),i=>F(k+i+'ok'),n,t));
+const campo=(t,k,rw)=>h('div',{cls:'r'},h('span',{cls:'rot t',css:rw?'--rw:'+rw:''},t),inp(F(k),t));
+/* opções: r guarda uma lista (vários) ou um texto (só um) */
+function ops(r,its,cls,um,val=x=>x){const nos=[];return h('div',{cls},its.map(x=>{const v=val(x),tem=()=>um?r.get()===v:(r.get()||[]).includes(v);
+  const c=h('input',{type:'checkbox',checked:tem(),onchange:()=>{if(um)r.set(c.checked?v:'');else{const l=(r.get()||[]).filter(y=>y!==v);if(c.checked)l.push(v);r.set(l)}nos.forEach(f=>f())}});nos.push(()=>c.checked=tem());return h('label',{},c,x)}))}
+function barra(r,n,rot,txt){const b=[],pinta=()=>b.forEach((x,i)=>{const o=i<(r.get()||0);x.classList.toggle('on',o);x.ariaPressed=o});
+  for(let i=0;i<n;i++)b.push(h('button',{type:'button',ariaLabel:rot+' '+Math.round((i+1)*100/n)+'%',onclick:()=>{r.set(r.get()===i+1?i:i+1);pinta()}},txt?txt(i):''));pinta();return h('div',{cls:'pg'},b)}
+/* tabela: cols = [título, largura, tipo]; tipo c = caixinha, d = texto fixo de rotulos */
+function tab(c,k,cols,n,o={}){const de=o.de||0;const tot=cols.reduce((a,x)=>a+x[1],0);
+  return h('div',{cls:'tb c-'+c+(o.mw?' lg':''),css:(o.h?'--h:'+o.h+'rem;':'')+(o.mw?'--mw:'+o.mw+'rem':''),tabIndex:o.mw?0:null},h('table',{},
+    h('thead',{},h('tr',{},cols.map(x=>h('th',{css:'width:'+x[1]*100/tot+'%'},x[0])))),
+    h('tbody',{},Array.from({length:n-de},(_,i0)=>i0+de).map(i=>h('tr',{},cols.map((x,j)=>{const r=o.ref?o.ref(i,j):F(k+i+'-'+j),rot=x[0]+', linha '+(i+1);
+      return x[2]==='d'?h('td',{cls:'d'+(o.esq?' e':'')},o.rot[i]):h('td',{},x[2]==='c'?chk(r,rot):inp(r,rot))}))))))}
+const rastreio=(s,n,alt)=>tab('oliva','',[['Hábito',5],...S7.map(x=>[x,1,'c'])],n,{h:alt,ref:(i,j)=>R('f','semana-'+s+'/hab'+i+'-'+j)});
+const tx=(c,...ps)=>h('div',{cls:'tx c-'+c},ps.map(([t,x,...b])=>[h('h4',{},t),h('p',{},x),b]));
+const meses=(r,cls='g6 p')=>h('div',{cls:'g '+cls},MES.map((m,i)=>pl(m,r+'/'+i,CM[i])));
+const nav=(r,i,n,a='‹ anterior',b='próxima ›')=>[i>0&&pl(typeof a==='function'?a(i-1):a,r(i-1)),i<n-1&&pl(typeof b==='function'?b(i+1):b,r(i+1))];
+const navMes=(r,m)=>nav(i=>r+'/'+i,m,12,i=>'‹ '+MES[i].slice(0,3),i=>MES[i].slice(0,3)+' ›');
+const finNav=()=>[pl('Mensal','financas','amarelo'),pl('Economias','economias','amarelo'),pl('Dívidas','dividas','amarelo'),pl('Fechamento','fechamento/'+hoje().getMonth(),'amarelo')];
+function firmeza(d,curta){const f=FIRM[d.getDay()],n=f[3];return h('div',{cls:'fz c-lilas'},'FIRMEZA DO DIA',h('strong',{},f[0]),h('em',{},f[1]),!curta&&h('em',{},f[2]),
+  ps(n.map(x=>pl(n.length>1?(curta||n.length>2?x:'Firmeza: '+x):curta?'Abrir página':'Abrir página de Firmeza','fe/'+iFe(x)+'/a'))))}
+const tarefas=(k,n,cr)=>chs(i=>R('days',k,'tasks',i,'t'),i=>R('days',k,'tasks',i,'ok'),n,'Tarefa',cr);
+
+/* ---------- páginas: cada uma devolve {t título, s subtítulo, c cor, a aba, l1 botões do topo, l2 botões do título, k conteúdo} ---------- */
+const P={};
+const IC={cal:n=>'<rect x="3" y="7" width="26" height="24" rx="3"/><path d="M3 14h26M9 3v7M23 3v7" fill="none"/><text x="16" y="26" text-anchor="middle">'+n+'</text>',
+ alvo:'<circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="8"/><circle cx="16" cy="16" r="3"/>',mala:'<path d="M10 9V4h12v5" fill="none"/><rect x="2" y="9" width="28" height="20" rx="3"/><path d="M2 18h28" fill="none"/>',
+ lista:'<circle cx="6" cy="7" r="3"/><circle cx="6" cy="16" r="3"/><circle cx="6" cy="25" r="3"/><path d="M13 7h16M13 16h16M13 25h16" fill="none"/>',rs:'<circle cx="16" cy="16" r="13"/><text x="16" y="19.5" text-anchor="middle">R$</text>',
+ cor:'<path d="M16 28C5 20 2 15 2 10.500A7 7 0 0 1 16 8a7 7 0 0 1 14 2.500C30 15 27 20 16 28z"/>',livro:'<path d="M2 6h14v21H2zM16 6h14v21H16z"/><path d="M6 13h6M20 13h6" fill="none"/>',
+ est:'<g transform="translate(1 1) scale(1.25)" style="fill:var(--t);stroke:none">'+EST+'</g>',cad:'<rect x="5" y="3" width="22" height="27" rx="3"/><path d="M10 3v27M16 11h7" fill="none"/>',lapis:'<path d="M26 5L8 25l-4 5 1-7M26 5l4 3" fill="none"/>'};
+P.capa=()=>{const e=c=>mais(est(),'c-'+c);const m=e('amarelo');m.style.cssText='width:2rem;height:2rem;margin-top:-.8rem';
+  return{capa:1,c:'rosa',k:[h('div',{cls:'cart'},h('div',{},h('div',{cls:'ets'},e('lilas'),m,e('azul')),h('h1',{},'MEU PLANNER',h('span',{},'2027')),h('p',{},'Um ano para planejar, realizar, cuidar e florescer.'),
+    h('label',{},'Este planner é de',inp(R('f','capa/nome'),'Nome')))),pl('Entrar ›','painel')]}};
+P.painel=()=>{const H=hoje(),its=[['Calendário anual','ano','rosa',IC.cal(27)],['Calendário mensal','mes/'+H.getMonth(),'azul',IC.cal(31)],['Semanal','semana/'+iso(seg(H))+'/0','salvia',IC.cal(7)],['Diário (dia a dia)','dia/'+iso(H),'pessego',IC.cal(H.getDate())],['Metas e objetivos','metas','coral',IC.alvo],['Projetos','projetos','turquesa',IC.mala],['Hábitos','habitos','oliva',IC.lista],['Finanças','financas','amarelo',IC.rs],['Saúde e autocuidado','saude','rosa',IC.cor],['Estudos','estudos','azul',IC.livro],['Umbanda e espiritualidade','umbanda','lilas',IC.est],['Diário pessoal','diario/0/0','terra',IC.cad],['Anotações','notas/0/0','perivinca',IC.lapis]];
+  const up=h('input',{type:'file',accept:'.json,application/json',hidden:true,onchange:async e=>{const a=e.target.files[0];e.target.value='';if(!a)return;try{const j=JSON.parse(await a.text());if(!j||typeof j.days!=='object'||!j.days||!Array.isArray(j.habits))throw 0;
+    if(confirm('Substituir tudo o que está neste aparelho pela cópia?')){const velho=S;S=arruma(j);sujo=true;if(!grava())S=velho;render()}}catch(x){alert('Esse arquivo não é uma cópia do planner.')}}});
+  return{w:'u',t:'Meu Dashboard',s:'Toque em um ícone para abrir a seção.',c:'rosa',k:painelK(h('nav',{cls:'ic',ariaLabel:'Seções'},its.map(([t,r,c,i])=>h('a',{href:'#'+r,cls:'c-'+c},h('span',{},svg(i,'0 0 32 32')),t))),
+    lin('rosa','Minha frase do ano','frase',2),
+    g(2,col(bx('coral','Minhas três prioridades para 2027',h('div',{css:'--s:3.6rem'},num(i=>F('pri'+i),3,'Prioridade'))),h('div',{cls:'fr c-amarelo'},svg(EST,'0 0 24 24'),h('span',{},'Florescer também é respeitar o seu próprio tempo. Um passo de cada vez já é caminho.'))),inspiracao()),
+    mais(g(4,pl('Metas anuais','metas-anuais','coral'),pl('Firmeza semanal','firmeza','turquesa'),pl('Celebrações','celebracoes','oliva'),pl('Diário espiritual','espiritual/0','amarelo')),'p'),
+    h('div',{cls:'cop'},h('span',{},'Suas anotações ficam só neste navegador.'),bt('Baixar cópia',()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));h('a',{href:u,download:'planner2027-copia.json'}).click();setTimeout(()=>URL.revokeObjectURL(u),9e3)}),bt('Restaurar cópia',()=>up.click()),up))}};
+const painelK=(ic,fr,gr,pi,cp)=>deitado()?[cols('pn',[ic,pi,cp],[fr,mais(gr,'cresce')])]:[ic,fr,gr,pi,cp];
+function inspiracao(){const r=F('img'),q=h('div',{cls:'img',tabIndex:0});
+  const mostra=()=>{const v=r.get();q.replaceChildren(...(typeof v==='string'&&v.startsWith('data:image/')?[h('img',{src:v,alt:'Minha inspiração'}),bt('Trocar',()=>{r.set('');mostra()})]:[h('span',{},'Toque para escolher uma imagem'),h('input',{type:'file',accept:'image/*',ariaLabel:'Escolher imagem',onchange:e=>poe(e.target.files[0])})]))};
+  const poe=async a=>{if(!a||!a.type.startsWith('image/'))return;const u=URL.createObjectURL(a),i=new Image();i.src=u;try{await i.decode();const z=Math.min(1,900/Math.max(i.naturalWidth,i.naturalHeight)),c=h('canvas',{width:Math.round(i.naturalWidth*z),height:Math.round(i.naturalHeight*z)}),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);r.set(c.toDataURL('image/jpeg',.8));mostra()}catch(e){alert('Não consegui abrir essa imagem.')}URL.revokeObjectURL(u)};
+  q.onpaste=e=>poe([...e.clipboardData.files][0]);q.ondragover=e=>e.preventDefault();q.ondrop=e=>{e.preventDefault();poe(e.dataTransfer.files[0])};mostra();return bx('azul','Inspiração: cole aqui uma imagem',q)}
+function gradeMes(m,cab,cel){let d=add(D(m,1),-D(m,1).getDay());const o=[...cab];do{o.push(cel(null,add(d,1)));for(let i=0;i<7;i++,d=add(d,1))o.push(cel(d.getMonth()===m&&d.getFullYear()===ANO?d:0))}while(d.getMonth()===m&&d.getFullYear()===ANO);return o}
+P.ano=()=>({w:'u',t:'2027 em uma página',s:(deitado()?'':'Toque no nome do mês para abrir o calendário. ')+'Coral: feriado nacional. Lilás: celebração de referência.',c:'rosa',a:0,l1:[pl('Datas e aniversários ›','datas')],
+  k:mais(g(3,MES.map((n,m)=>h('section',{cls:'bx mini c-'+CM[m]},h('h2',{},h('a',{href:'#mes/'+m,css:'flex:1'},n)),h('div',{cls:'cg'},gradeMes(m,['sem','D','S','T','Q','Q','S','S'].map(x=>h('i',{},x)),(d,s)=>s?h('a',{cls:'w',href:'#semana/'+iso(s)+'/0',ariaLabel:'Semana '+isoSem(s)[0]},p2(isoSem(s)[0])):!d?h('span'):h('a',{href:'#dia/'+iso(d),cls:(FER[iso(d).slice(5)]?'f':CEL[iso(d).slice(5)]?'c':'')+(eHoje(d)?' h':'')},h('span',{},d.getDate())))))))
+  ,'ano')});
+P.datas=()=>({t:'Datas, aniversários e compromissos',s:'Feriados e datas importantes de 2027 no Brasil.',c:'rosa',a:0,l1:[pl('‹ Ano','ano')],k:[
+  h('section',{cls:'bx c-pessego'},h('div',{cls:'da'},Object.keys({...FER,...DAT}).sort().map(k=>h('a',{href:'#dia/2027-'+k,cls:FER[k]?'f':''},h('b',{},k.slice(3)+'/'+k.slice(0,2)),FER[k]||DAT[k])))),
+  g(3,MES.map((m,i)=>lin(CM[i],'Aniversários · '+m,'niv'+i,3))),lin('rosa','Compromissos para não esquecer','comp',3)]});
+P['metas-anuais']=()=>({t:'Metas anuais 2027',s:'O que quero cultivar em cada área da minha vida.',c:'coral',a:4,w:'u',l1:[pl('Todas as metas ›','metas')],k:[g(2,[['Pessoais','rosa'],['Profissionais','turquesa'],['Acadêmicas','azul'],['Financeiras','amarelo'],['Saúde','salvia'],['Família','coral']].map(([t,c],i)=>cks(c,t,'m'+i+'-',8)),mais(cks('lilas','Espirituais','m6-',deitado()?8:7),'tudo'))]});
+P.mes=m=>{const c=CM[m],n=Math.ceil((D(m,1).getDay()+nd(m))/7);
+  const lista=Array.from({length:nd(m)},(_,i)=>D(m,i+1)).map(d=>[d,[...eventos(d).map(e=>e[0]),R('days',iso(d),'cal').get()].filter(Boolean).join(' · ')]).filter(x=>x[1]);
+  const tem=o=>o&&(o.cal||o.int||o.note||o.ref||o.water||o.mood||['pri','grat','act','ref4','ag','comp','tasks'].some(k=>o[k]&&Object.values(o[k]).some(v=>v&&(typeof v!=='object'||v.t))));
+  const cal=h('div',{cls:'cal',css:'--n:'+n},gradeMes(m,[h('div',{cls:'cab'},['Sem.','Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'].map((x,i)=>h('span',{},x.slice(0,i?3:4),h('i',{},x.slice(i?3:4)))))],(d,s)=>{
+    if(s)return h('a',{cls:'w',href:'#semana/'+iso(s)+'/0',ariaLabel:'Semana '+isoSem(s)[0]},p2(isoSem(s)[0]));if(!d)return h('div',{cls:'dc v'});
+    const k=iso(d),md=k.slice(5);return h('div',{cls:'dc'+(FER[md]?' f':CEL[md]?' c':'')+(d.getDay()?'':' dom')+(eHoje(d)?' h':'')+(tem(S.days[k])?' tem':'')},h('a',{cls:'n',href:'#dia/'+k,ariaLabel:d.getDate()+' de '+MES[m]},d.getDate()),
+      eventos(d).map(e=>h('small',{cls:e[1]},e[0])),area(R('days',k,'cal'),1,'Nota do dia '+d.getDate(),''),CEL[md]&&pl(modo!=='w x'?'Conhecer':'Conhecer celebração',rotaCel(md),'lilas'))})),
+    datas=()=>lista.length&&bx(c,'Datas e notas do mês',lista.map(([d,t])=>h('a',{cls:'li',href:'#dia/'+iso(d)},h('b',{},d.getDate()),h('span',{},t)))),
+    pri=bx(c,'Prioridades de '+MES[m],num(i=>F('pri'+i),3,'Prioridade')),nota=lin(c,'Anotações','nota',4),plan=pl('Planejar o mês ›','plano/'+m,'','g');
+  return{t:MES[m]+' 2027',s:'Número do dia: abre a página diária. Semana (ISO 8601): abre o planejamento semanal.',c,a:1,l2:navMes('mes',m),w:'u',k:deitado()?cols('ms',[cal],[plan,pri,mais(nota,'cresce'),datas()]):[cal,modo==='c'&&datas(),h('div',{cls:'g mp'},pri,nota,h('div',{},plan))]}};
+P.plano=m=>{const c=CM[m];return{t:'Plano de '+MES[m],s:'Metas, datas, tarefas, finanças e reflexão do mês.',c,a:1,l1:navMes('plano',m),l2:[pl('‹ Calendário','mes/'+m)],k:[
+  g(2,cks(c,'Metas do mês','meta',6),lin(c,'Datas importantes','datas',6)),
+  g(2,cks(c,'Lista de tarefas','tar',15),col(mais(lin(c,'Anotações','nota',7),'cresce'),h('div',{},faixa(c,'Planejamento financeiro do mês'),tab(c,'fin',[['Item',4,'d'],['Previsto',3],['Real',3]],6,{rot:['Renda','Fixas','Variáveis','Dívidas','Economia','Saldo'],esq:1})))),
+  lin(c,'Reflexão: o que floresceu neste mês?','refl',5),lin(c,'Para levar ao próximo mês','prox',6)]}};
+P.semana=(s,v=0)=>{let d=seg(deIso(s));v=+v||0;const W1=seg(D(0,1)),W2=seg(D(11,31));if(d<W1)d=W1;if(d>W2)d=W2;s=iso(d);pag='semana-'+s;
+  const c=CM[clamp(d).getMonth()],f=add(d,6),[n,y]=isoSem(d),r={t:'Semana '+p2(n),s:dm(d)+' a '+dm(f)+' · semana ISO '+p2(n)+' de '+y,c,a:2,l1:[d>W1&&pl('‹ anterior','semana/'+iso(add(d,-7))+'/'+v),d<W2&&pl('próxima ›','semana/'+iso(add(d,7))+'/'+v)],
+  l2:[...['Visão','Seg–Qui','Sex–Dom'].map((t,i)=>pl(t,'semana/'+s+'/'+i,i===v?c:c==='salvia'?'oliva':'salvia')),pl('Mês','mes/'+clamp(d).getMonth())]};
+  if(!v&&deitado()){r.w='u';r.k=cols('c3',[lin(c,'Objetivo principal da semana','obj',2),bx(c,'Três prioridades',h('div',{css:'--s:2rem'},num(i=>F('pri'+i),3,'Prioridade'))),cks(c,'Tarefas importantes','tar',4),mais(lin(c,'Compromissos','comp',4),'cresce')],[h('div',{},faixa('oliva','Rastreador de hábitos'),rastreio(s,7,2)),cks('coral','O que preciso resolver?','res',4),mais(lin(c,'O que posso deixar para depois?','dep',4),'cresce')],[lin('rosa','O que consegui realizar?','r1',3),lin('rosa','O que ficou pendente?','r2',3),lin('rosa','O que aprendi?','r3',3),lin('rosa','O que quero melhorar?','r4',3),mais(lin('amarelo','Pelo que sou grata?','grat',3),'cresce')]);return r}
+  if(!v){r.k=[lin(c,'Objetivo principal da semana','obj',2),g(3,bx(c,'Três prioridades',h('div',{css:'--s:2.2rem'},num(i=>F('pri'+i),3,'Prioridade'))),cks(c,'Tarefas importantes','tar',4),lin(c,'Compromissos','comp',4)),g(2,cks('coral','O que preciso resolver?','res',4),lin(c,'O que posso deixar para depois?','dep',4)),
+    faixa('oliva','Rastreador de hábitos'),rastreio(s,7,1.9),faixa('rosa','Revisão semanal'),g(2,lin('rosa','O que consegui realizar?','r1',3),lin('rosa','O que ficou pendente?','r2',3),lin('rosa','O que aprendi?','r3',3),lin('rosa','O que quero melhorar?','r4',3)),lin('amarelo','Pelo que sou grata?','grat',3)];return r}
+  r.k=(v===1?[0,1,2,3]:[4,5,6]).map(i=>{const x=add(d,i),k=iso(x),no=x.getFullYear()===ANO,cd=CD[x.getDay()];
+    return h('section',{cls:'bx c-'+cd},h('h2',{},SEM[x.getDay()]+' · '+dm(x),no&&pl('Abrir o dia ›','dia/'+k)),h('div',{cls:'co dia4'},
+      h('div',{},h('h4',{},'Prioridades'),[0,1,2].map(j=>h('div',{cls:'r'},est(),inp(R('days',k,'pri',j),'Prioridade '+(j+1))))),
+      h('div',{},h('h4',{},'Compromissos e horários'),[0,1,2,3,4].map(j=>{const a=inp(R('days',k,'comp',j,'h'),'Horário '+(j+1));a.placeholder='__h';a.classList.add('hr');return h('div',{cls:'r'},a,inp(R('days',k,'comp',j,'t'),'Compromisso '+(j+1)))})),
+      h('div',{},h('h4',{},'Tarefas'),tarefas(k,5)),h('div',{cls:'an'},h('h4',{},'Anotações'),area(R('days',k,'note'),2,'Anotações')),firmeza(x)))});
+  if(v===2)r.k.push(pon(c,'Anotações da semana','nota',deitado()?9:11));r.w='u';r.k=h('div',{cls:'sm'},r.k);return r};
+P.dia=s=>{const d=clamp(deIso(s)),k=iso(d),m=d.getMonth(),c=CM[m],o=S.days[k]||{},ev=eventos(d),A=x=>area(R('days',k,x[0]),x[2],x[1]);
+  const agua=R('days',k,'water'),nc=Math.max(10,agua.get()||0),cp=[],pinta=()=>cp.forEach((b,i)=>{const on=i<(agua.get()||0);b.classList.toggle('on',on);b.ariaPressed=on});
+  for(let i=0;i<nc;i++)cp.push(h('button',{type:'button',ariaLabel:(i+1)+(i?' copos':' copo'),onclick:()=>{agua.set(agua.get()===i+1?i:i+1);pinta()}}));pinta();
+  const b={int:bx(c,'Intenção do dia',A(['int','Intenção do dia',1])),pri:bx(c,'Prioridades',num(i=>R('days',k,'pri',i),3,'Prioridade')),
+    ag:bx(c,'Agenda',h('div',{cls:'agd'},Array.from({length:17},(_,i)=>p2(i+6)).map(x=>h('div',{cls:'r t'},h('span',{cls:'rot',css:'--rw:2.2rem'},x+'h'),inp(R('days',k,'ag','h'+x),x+' horas'))))),
+    tar:bx(c,'Tarefas',tarefas(k,Math.max(9,(o.tasks||[]).length+1),1)),
+    ref:bx('pessego','Refeições',['Café da manhã','Lanche','Almoço','Lanche da tarde','Jantar'].map((x,i)=>h('div',{cls:'r'},h('span',{cls:'rot',css:'--rw:7.4rem'},x),inp(R('days',k,'ref4',i),x)))),
+    atv:bx('salvia','Atividade física (marque)',ops(R('days',k,'act'),['Caminhada','Musculação','Yoga','Dança','Outra','Descanso'],'og n3 tres')),
+    agua:bx('azul','Hidratação (copos) e humor',h('div',{cls:'ag'},cp),ops(R('days',k,'mood'),['ótimo','bem','neutro','cansada','difícil'],'op',1,x=>x[0].toUpperCase()+x.slice(1))),
+    hab:bx('oliva','Hábitos',habitos(k)),nota:bx(c,'Anotações',A(['note','Anotações',deitado()?2:4])),gr:bx('amarelo','Gratidão',num(i=>R('days',k,'grat',i),3,'Gratidão')),rf:bx(c,'Reflexão do dia',A(['ref','Reflexão do dia',deitado()?2:3])),fz:firmeza(d,1)};
+  const G=x=>mais(x,'cresce'),diaK=()=>modo==='w x'?cols('c4',[b.int,b.pri,b.hab,G(b.gr)],[G(b.ag)],[G(b.tar),b.ref],[b.atv,b.agua,G(b.nota),b.rf,b.fz])
+    :modo==='w'?cols('c3',[b.int,b.pri,G(b.tar),b.hab],[G(b.ag),b.gr],[b.ref,b.atv,b.agua,G(b.nota),b.rf,b.fz])
+    :modo==='t'?[b.int,cols('dd',[b.pri,G(b.ag),b.hab,b.gr],[G(b.tar),b.ref,b.atv,b.agua,b.nota,h('div',{cls:'g rf'},b.rf,b.fz)])]
+    :[b.fz,b.int,b.pri,b.tar,b.ag,b.hab,b.agua,b.atv,b.ref,b.nota,b.gr,b.rf].map(x=>h('div',{cls:'um'},x));
+  return{t:d.getDate()+' de '+MES[m].toLowerCase(),s:[SEM[d.getDay()]+' · semana '+p2(isoSem(d)[0])+' · 2027',...ev.map(e=>e[0])].join(' · '),c,a:3,
+  l1:[k!=='2027-01-01'&&pl('‹ ontem','dia/'+iso(add(d,-1))),k!=='2027-12-31'&&pl('amanhã ›','dia/'+iso(add(d,1)))],l2:[pl('‹ Mês','mes/'+m),pl('Semana','semana/'+iso(seg(d))+'/0')],w:'u',k:diaK()}};
+/* os hábitos são os mesmos em todos os dias; mudar o nome muda em todos, apagar o nome tira da lista */
+function habitos(k){const q=h('div');const faz=()=>{q.replaceChildren(...Array.from({length:Math.max(4,S.habits.length+1)},(_,i)=>{const n=S.habits[i];
+  const l=h('input',{type:'text',value:n||'',ariaLabel:'Hábito '+(i+1),autocomplete:'off',onchange:()=>{const v=l.value.trim();if(v===(n||''))return;if(v&&S.habits.includes(v)){l.value=n||'';return}
+    if(!v)S.habits.splice(i,1);else if(n){S.habits[i]=v;for(const d of Object.values(S.days))if(d.h&&n in d.h){d.h[v]=d.h[n];delete d.h[n]}}else S.habits.push(v);save();faz()}});
+  const c=n?chk(R('days',k,'h',n),n):h('input',{type:'checkbox',disabled:true,ariaLabel:'Escreva o hábito primeiro'});return h('div',{cls:'r'},c,l)}))};faz();return q}
+const CAT=[['Pessoal','rosa'],['Profissional','turquesa'],['Acadêmica','azul'],['Financeira','amarelo'],['Saúde','salvia'],['Família','coral'],['Espiritualidade','lilas'],['Viagens e experiências','pessego']];
+P.metas=()=>({t:'Metas e objetivos',s:'Curto, médio e longo prazo.',c:'coral',a:4,l1:[pl('Metas anuais ›','metas-anuais')],k:[cks('coral','Curto prazo · até 3 meses','c',6),cks('amarelo','Médio prazo · 3 a 12 meses','m',6),cks('salvia','Longo prazo · mais de 1 ano','l',6),h('h3',{},'Fichas de metas por categoria'),mais(g(2,CAT.map(([t,c],i)=>pl(t,'meta/'+i,c,'g'))),'p')]});
+const pct=i=>(i+1)*10+'%';
+P.meta=i=>{const[t,c]=CAT[i];return{t:'Meta: '+t,s:'Espaço para duas metas.',c,a:4,l1:nav(x=>'meta/'+x,i,8),l2:[pl('‹ Todas as metas','metas')],k:[0,1].map(n=>bx(c,'Meta '+(n+1)+' · '+t,['Nome','Descrição','Data de início','Prazo'].map((x,j)=>campo(x,n+'c'+j)),
+  h('div',{cls:'r t'},h('span',{cls:'rot'},'Status'),ops(F(n+'st'),['Não iniciada','Em andamento','Pausada','Concluída'],'og',1)),h('div',{cls:'r t',css:'margin-bottom:.5rem'},h('span',{cls:'rot'},'Progresso'),barra(F(n+'pg'),10,'Progresso',pct)),
+  g(2,cks(c,'Etapas',n+'et',8),lin(c,'Anotações',n+'nt',8))))}};
+P.projetos=()=>({w:'tl',t:'Projetos',s:'Pessoais, profissionais e acadêmicos.',c:'turquesa',a:5,k:[tab('turquesa','t',[['Projeto',5.2],['Categoria',2.2],['Prazo',1.6],['Status',2],['%',1]],18,{h:2.2,mw:36}),mais(g(3,Array.from({length:9},(_,i)=>pl((deitado()?'Ficha ':'Ficha do projeto ')+(i+1)+' ›','projeto/'+i,['turquesa','azul','salvia'][i%3],'g'))),'p'),pon('turquesa','Ideias de projetos','id',8)]});
+P.projeto=i=>{const c=['turquesa','azul','salvia'][i%3],op=(t,k,l)=>h('div',{cls:'r t'},h('span',{cls:'rot'},t),ops(F(k),l,'og',1));return{t:'Projeto '+(i+1),s:'Ficha do projeto.',c,a:5,l1:nav(x=>'projeto/'+x,i,9,'‹ anterior','próximo ›'),l2:[pl('‹ Projetos','projetos')],k:[lin(c,'Nome do projeto','nome',1),lin(c,'Descrição','desc',3),
+  h('div',{cls:'c-'+c,css:'padding:0 .4rem .6rem'},op('Categoria','cat',['Pessoal','Profissional','Acadêmico']),op('Prioridade','pri',['Alta','Média','Baixa']),op('Status','st',['A iniciar','Em andamento','Em espera','Concluído']),mais(g(2,campo('Data de início','ini'),campo('Prazo','fim')),'jt'),h('div',{cls:'r t'},h('span',{cls:'rot'},'Conclusão'),barra(F('pg'),10,'Conclusão',pct))),
+  g(2,bx(c,'Etapas',h('div',{css:'--s:2rem'},num(x=>F('et'+x),9,'Etapa'))),cks(c,'Tarefas','tar',10)),pon(c,'Anotações','nota',14)]}};
+P.habitos=()=>({t:'Hábitos',s:'Crie hábitos pequenos e acompanhe sua constância.',c:'oliva',a:6,k:[tab('oliva','t',[['Meu hábito',3.4],['Por que importa',3.6],['Frequência',1.9],['Quando',1.8]],10,{h:2.6,mw:34}),h('h3',{},'Rastreadores mensais'),meses('habitos-mes','g4 p'),mais(g(2,pl('Rastreador semanal ›','rastreador/'+iso(seg(hoje())),'oliva','g')),'p'),pon('oliva','Meus combinados comigo','comb',14)]});
+P['habitos-mes']=m=>{const c=CM[m],n=nd(m);return{t:'Hábitos de '+MES[m],s:'Marque cada dia realizado.',c,a:6,l1:navMes('habitos-mes',m),l2:[pl('‹ Hábitos','habitos')],k:[Array.from({length:10},(_,i)=>h('section',{cls:'bx hm c-'+c},h('div',{},h('div',{cls:'rot'},'Hábito'),inp(F('n'+i),'Hábito '+(i+1))),h('div',{cls:'dg'},Array.from({length:n},(_,d)=>h('label',{},d+1,chk(F('d'+i+'-'+d),'Hábito '+(i+1)+', dia '+(d+1))))))),
+  g(2,lin(c,'Consistência: __ de '+n+' dias','cons',3),lin(c,'Conquistas','conq',3)),lin(c,'Dificuldades e ajustes','dif',3)]}};
+P.rastreador=s=>{let d=seg(deIso(s));const W1=seg(D(0,1)),W2=seg(D(11,31));if(d<W1)d=W1;if(d>W2)d=W2;s=iso(d);pag='rastreador-'+s;return{w:'tl',t:'Rastreador semanal',s:'Semana '+p2(isoSem(d)[0])+' · '+dm(d)+' a '+dm(add(d,6)),c:'oliva',a:6,l1:[d>W1&&pl('‹ anterior','rastreador/'+iso(add(d,-7))),d<W2&&pl('próxima ›','rastreador/'+iso(add(d,7)))],l2:[pl('‹ Hábitos','habitos')],k:[rastreio(s,18,2.8),g(2,lin('oliva','O que ajudou?','aj',9),lin('oliva','O que dificultou?','dif',9))]}};
+P.financas=()=>({t:'Finanças',s:'Planejamento mensal: economizar para o futuro e quitar dívidas.',c:'amarelo',a:7,l1:finNav().slice(1),k:[meses('orcamento'),cks('amarelo','Meus planos financeiros para 2027','pl',11),pon('salvia','Anotações','nota',24)]});
+P.orcamento=m=>({t:'Orçamento de '+MES[m],s:'Planejamento mensal.',c:'amarelo',bg:CM[m],a:7,l1:finNav(),l2:navMes('orcamento',m),k:[h('div',{},faixa('salvia','Renda'),tab('salvia','r',[['Fonte',6.3],['Previsto',1.9],['Recebido',1.8]],3,{h:1.9})),h('div',{},faixa('coral','Despesas fixas'),tab('coral','f',[['Despesa',5],['Vencimento',1.6],['Valor',1.7],['Pago',1.4,'c']],8,{h:1.95})),h('div',{},faixa('pessego','Despesas variáveis'),tab('pessego','v',[['Categoria',6.3],['Planejado',1.9],['Gasto',1.8]],8,{h:1.95})),g(2,lin('salvia','Saldo disponível (R$)','sal',2),lin('amarelo','Valor que desejo economizar (R$)','eco',2)),lin('amarelo','Observações','obs',6),mais(g(2,pl('‹ Todos os meses','financas','','g'),pl('Fechamento do mês ›','fechamento/'+m,'','g')),'p')]});
+P.economias=()=>({t:'Economias e planos futuros',s:'Pinte a barra conforme o valor cresce.',c:'salvia',a:7,l1:finNav(),k:Array.from({length:6},(_,i)=>bx('salvia','Objetivo '+(i+1),h('div',{cls:'g g2 jt',css:'gap:0 1.4rem;margin:0'},['Nome do objetivo','Valor total necessário','Valor economizado','Valor restante','Prazo','Meta mensal'].map((x,j)=>campo(x,i+'c'+j,'10.2rem'))),barra(F(i+'pg'),20,'Economizado',j=>j%5?'':j*5+'%')))});
+P.dividas=()=>({t:'Quitação de dívidas',s:'Preencha apenas com valores dos seus contratos e extratos.',c:'coral',a:7,l1:finNav(),l2:[pl('Pagamentos ›','pagamentos')],k:[Array.from({length:5},(_,i)=>bx('coral','Dívida '+(i+1),h('div',{cls:'g g3 p',css:'gap:0 1.4rem;margin:0;--s:1.55rem'},['Nome da dívida','Valor inicial','Saldo atual','Taxa de juros','Parcela mínima','Valor planejado','Vencimento','Parcelas restantes','Prioridade'].map((x,j)=>h('label',{},h('span',{cls:'rot t',css:'font-size:.68rem;line-height:1;display:block;padding-top:.3rem'},x),inp(F(i+'c'+j),x)))))),bx('coral','Ordem em que vou quitar e por quê',num(i=>F('ord'+i),4,'Ordem'))]});
+P.pagamentos=()=>({w:'lt',t:'Acompanhamento das dívidas',s:'Registre cada pagamento.',c:'coral',a:7,l1:finNav(),k:[mais(g(4,['Total de dívidas','Total pago','Saldo restante','Previsão de quitação'].map((x,i)=>lin('coral',x,'t'+i,2))),'p'),tab('coral','p',[['Data',1.5],['Dívida',4],['Valor pago',2.2],['Saldo depois',2.2]],28,{h:2.2,mw:32})]});
+P.fechamento=m=>({t:'Fechamento de '+MES[m],s:'Fechamento mensal.',c:'amarelo',bg:'coral',a:7,l1:finNav(),l2:navMes('fechamento',m),k:[g(2,['Quanto recebi?','Quanto gastei?','Quanto economizei?','Quanto paguei de dívidas?'].map((x,i)=>lin('amarelo',x,'q'+i,4))),lin('coral','O que posso melhorar?','mel',13),lin('salvia','Vitórias financeiras do mês','vit',10),mais(g(3,m>0?pl('‹ '+MES[m-1],'fechamento/'+(m-1)):h('span'),pl('Orçamento do mês','orcamento/'+m),m<11?pl(MES[m+1]+' ›','fechamento/'+(m+1)):h('span')),'p')]});
+P.saude=()=>({t:'Saúde e autocuidado',s:'Registros para se conhecer melhor; não substituem orientação profissional.',c:'rosa',a:8,k:[mais(g(2,pl('Sono, água e humor ›','sono/'+hoje().getMonth(),'azul','x'),pl('Atividade e alimentação ›','atividade','salvia','x'),pl('Autocuidado ›','autocuidado','rosa','x'),pl('Consultas e exames ›','consultas','lilas','x')),'p'),cks('rosa','Como quero cuidar de mim em 2027','cu',8),pon('rosa','Anotações','nota',27)]});
+P.sono=m=>({t:'Sono, água e humor · '+MES[m],s:'Humor: escreva uma inicial ou use sua própria legenda.',c:'azul',bg:CM[m],a:8,l1:[pl('‹ Saúde','saude')],l2:navMes('sono',m),w:'u',k:deitado()?cols('c2',[tabSono(16)],[tabSono(nd(m),16)]):tabSono(nd(m))});
+const tabSono=(n,de)=>tab('azul','s',[['Dia',1,'d'],['Horas de sono',2.2],['Qualidade',2],['Copos de água',2.2],['Humor',2],['Observação',3.9]],n,{h:2.12,mw:deitado()?0:38,de,rot:Array.from({length:31},(_,i)=>i+1)});
+const saudeV=()=>[pl('‹ Saúde','saude')],estV=()=>[pl('‹ Estudos','estudos')];
+P.atividade=()=>({w:'tl',t:'Atividade física e alimentação',c:'salvia',a:8,l1:saudeV(),k:[tab('salvia','a',[['Data',1.2],['Atividade',3],['Duração',1.2],['Como me senti',2],['Alimentação',3.3]],24,{h:2.4,mw:40}),lin('salvia','Anotações','nota',5)]});
+P.consultas=()=>({w:'tl',t:'Consultas e exames',c:'salvia',a:8,l1:saudeV(),k:[tab('salvia','c',[['Data',1.2],['Consulta ou exame',3.6],['Profissional / local',3],['Retorno',1.2],['Feito',1.7,'c']],24,{h:2.4,mw:40}),lin('salvia','Anotações','nota',5)]});
+P.autocuidado=()=>({w:'u',t:'Autocuidado',s:'Pequenos gestos contam.',c:'rosa',a:8,l1:saudeV(),k:g(2,MES.map((x,i)=>cks(CM[i],x,'m'+i+'-',5)))});
+P.estudos=()=>({w:'u',t:'Estudos e desenvolvimento',s:'Planejamento, prazos e aprendizados.',c:'azul',a:9,k:estK(mais(g(2,pl('Cursos ›','cursos','azul','x'),pl('Projetos acadêmicos e entregas ›','prazos','perivinca','x'),pl('Leituras e livros ›','livros','rosa','x'),pl('Aprendizados ›','aprendizados','salvia','x')),'p'),faixa('azul','Planejamento de estudos da semana'),tab('azul','h',['Horário',...S7].map(x=>[x,1]),12,{h:3.2,mw:44}),pon('perivinca','Anotações','nota',12))});
+const estK=(a,f,t,n)=>deitado()?[cols('lt',[a,mais(n,'cresce')],[h('div',{},f,t)])]:[a,f,t,n];
+P.cursos=()=>({w:'tl',t:'Cursos',c:'azul',a:9,l1:estV(),k:[tab('azul','c',[['Curso',3.5],['Instituição',2.2],['Início',1],['Fim',1],['Concluído',1.3,'c']],20,{h:2.7,mw:38}),lin('azul','Notas','nota',7)]});
+P.prazos=()=>({w:'tl',t:'Prazos e entregas',s:'Projetos acadêmicos.',c:'perivinca',a:9,l1:estV(),k:[tab('perivinca','p',[['Entrega ou tarefa',4.2],['Projeto / disciplina',3],['Prazo',1.5],['Feito',1.2,'c']],22,{h:2.5,mw:34}),cks('perivinca','Próximos passos','px',6)]});
+P.livros=()=>({w:'tl',t:'Lista de livros e leituras',c:'rosa',a:9,l1:estV(),k:[tab('rosa','l',[['Título',4.2],['Autoria',3],['Início',1],['Fim',1],['Lido',.6,'c']],26,{h:2.3,mw:38}),lin('rosa','Próximas leituras','px',4)]});
+P.aprendizados=()=>({t:'Registro de aprendizados',c:'salvia',a:9,l1:estV(),k:Array.from({length:5},(_,i)=>h('section',{cls:'bx c-salvia'},h('h2',{},'Data:',mais(inp(F('d'+i),'Data'),'cd'),'Tema:',mais(inp(F('t'+i),'Tema'),'ct')),h('div',{cls:'co'},area(F('x'+i),6,'Aprendizado '+(i+1)))))});
+const feV=()=>[pl('‹ Umbanda','umbanda')];
+P.umbanda=()=>({t:'Meu Caminho na Umbanda',s:'Um espaço de estudo, Firmeza e gratidão.',c:'lilas',a:10,k:[mais(tx('lilas',['Muitas formas de caminhar','A Umbanda é uma religião brasileira diversa. Nomes, saudações, cores, datas e práticas mudam de casa para casa. O que está aqui é uma referência introdutória, não um fundamento. A orientação do seu terreiro e da sua liderança religiosa vem sempre em primeiro lugar.'],['Orixás, entidades e linhas','Orixás são compreendidos como forças ou divindades ligadas à natureza. Entidades são espíritos que trabalham nos terreiros, como um Preto-Velho ou um Caboclo específico. Linhas reúnem entidades com características e formas de trabalho semelhantes. Cada casa pode organizar essas ideias de um jeito.'],['15 de novembro','O Dia Nacional da Umbanda foi instituído pela Lei 12.644/2012. A data remete a 1908 e à manifestação do Caboclo das Sete Encruzilhadas por meio de Zélio de Moraes, marco reconhecido por muitas casas, embora a história da religião tenha várias raízes.']),'gr'),
+  lin('lilas','Minha casa e o que aprendi com ela','casa',5),mais(g(2,pl('Firmeza semanal ›','firmeza','','g'),pl('Celebrações do ano ›','celebracoes','','g'),pl('Elementos e oferendas ›','elementos','','g'),pl('Diário espiritual ›','espiritual/0','','g')),'p'),h('h3',{},'Páginas de Firmeza'),mais(g(4,FE.map((e,i)=>pl(e[0],'fe/'+i+'/a',CFE[i]))),'p')]});
+P.firmeza=()=>({t:'Calendário de Firmeza semanal',s:'Referência inicial: a distribuição pode variar conforme a tradição.',c:'lilas',a:10,l1:feV(),k:[1,2,3,4,5,6,0].map(i=>{const f=FIRM[i],e=f[3].map(n=>FE[iFe(n)]);return h('section',{cls:'bx fs c-'+CD[i]},h('div',{},SEM[i].replace('-feira','')),h('div',{},h('div',{cls:'tt'},h('strong',{},f[0]),ps(f[3].map(n=>pl(n+' ›','fe/'+iFe(n)+'/a')))),h('em',{},f[1]),h('p',{},'Apresentação: '+e.map(x=>x[2][0].match(/^.*?\.(?=\s|$)/)[0]).join(' ')),h('p',{cls:'i'},'Reflexão: '+f[2]),h('p',{cls:'s'},'Firmeza: um pensamento de gratidão. '+e[0][2][7])))})});
+P.fe=(i,lado='a')=>{const[n,tipo,x,dt]=FE[i],c=CFE[i],b=lado==='b';const r={t:n,s:tipo+' · '+(b?'B. Minha celebração anual':'A. Minha Firmeza semanal'),c,a:10,l1:nav(q=>'fe/'+q+'/'+lado,i,FE.length),l2:b?[pl('‹ Firmeza','fe/'+i+'/a'),pl('Calendário','celebracoes')]:[pl('‹ Umbanda','umbanda'),pl('Celebração ›','fe/'+i+'/b')]};
+  r.k=b?[tx(c,...dt.map(([d,t])=>['Data de referência'+(d?': '+d.slice(3)+'/'+d.slice(0,2):''),t,d&&pl('Abrir '+d.slice(3)+'/'+d.slice(0,2)+'/2027 ›','dia/2027-'+d)]),['Significado da celebração','Um tempo para agradecer e recordar as qualidades honradas aqui: '+x[1][0].toLowerCase()+x[1].slice(1)],['Formas respeitosas de celebrar','Participar da programação da sua casa, orar, estudar, praticar um gesto de cuidado ou solidariedade. Não deixe velas acesas sem supervisão nem resíduos na natureza.'],['Elementos simbólicos',x[3]]),lin(c,'Minha oração','ora',13),lin(c,'Registro pessoal da celebração','reg',13)]
+  :[tx(c,...['Apresentação','Significado','Saudação','Elementos simbólicos','Relações com a natureza','Cores e símbolos','Reflexão','Momento de Firmeza'].map((t,j)=>[t,x[j]])),h('div',{cls:'or c-'+c},h('h4',{},'Oração original'),h('p',{},x[8])),lin(c,'Minha intenção','int',5),lin(c,'Meu agradecimento','agr',5),lin(c,'Minha reflexão','ref',5)];return r};
+const ELE=[['Oxalá','pano e vela branca','flores brancas','canjica branca'],['Iemanjá','conchas, estrela','flores claras, mar','manjar branco'],['Ogum','espada, ferramentas','espada-de-são-jorge','inhame, feijoada'],['Oxóssi','arco e flecha','folhas, matas','milho, frutas'],['Xangô','machado, pedra','pedreiras','amalá'],['Iansã','leque, raio','ventos, bambu','acarajé'],['Oxum','espelho, dourado','flores amarelas, rios','omolocum'],['Obaluaiê / Omolu','palha, xaxará','terra','pipoca'],['Ibeji e Erês','brinquedos','flores coloridas','doces, caruru'],['Pretos-Velhos','terço, banquinho','ervas','café, bolo de fubá'],['Caboclos','penas, arco','matas, ervas','frutas'],['Nanã','ibiri, barro','flores lilases','varia muito']];
+P.elementos=()=>({t:'Elementos de reverência',s:'Informação educativa. Não são receitas nem obrigações.',c:'salvia',bg:'lilas',a:10,l1:feV(),k:[h('div',{cls:'tb lg c-salvia',css:'--h:2.7rem;--mw:32rem'},h('table',{},h('thead',{},h('tr',{},['Quem','Símbolos','Flores e natureza','Alimento associado'].map((x,i)=>h('th',{css:'width:'+[17,33,25,25][i]+'%'},x)))),h('tbody',{},ELE.map(l=>h('tr',{},l.map((x,i)=>h('td',{cls:'e'+(i?'':' f')},x))))))),
+  tx('salvia',['Símbolo não é o mesmo que ritual','Ter uma imagem, uma flor ou uma cor como lembrança é um gesto simbólico. Oferendas ritualísticas, banhos, firmezas e outros rituais têm fundamento próprio e devem seguir a orientação do terreiro e de sua liderança religiosa.'],['Práticas de Firmeza','Oração, canto, silêncio, gratidão, estudo e solidariedade.'],['Cuidado com a natureza','Não descarte resíduos, vidros, plásticos, velas ou alimentos em matas, rios ou no mar.'],['Variações','Os alimentos acima têm raízes em diferentes tradições afro-brasileiras, incluindo o Candomblé, e variam entre casas.']),lin('salvia','Orientações da minha casa','ori',11)]});
+P.celebracoes=()=>({t:'Calendário anual de celebrações',s:'Referências de calendários populares; não são datas universais nem oficiais para todas as casas.',c:'lilas',a:10,l1:feV(),k:[Object.keys(CEL).sort().map(k=>h('div',{cls:'ce c-lilas'},h('b',{},k.slice(3)+'/'+k.slice(0,2)),h('i',{},SEM[deIso('2027-'+k).getDay()]),h('strong',{},CEL[k][0]),pl('Dia','dia/2027-'+k,'pessego'),pl('Conhecer ›',rotaCel(k),'lilas'))),lin('lilas','Datas da minha casa','datas',3)]});
+P.espiritual=i=>({t:'Diário espiritual',s:'Registro '+(i+1),c:'lilas',a:10,l1:[...feV(),...nav(x=>'espiritual/'+x,i,12,'‹ anterior','próximo ›')],k:[h('div',{cls:'c-lilas',css:'--s:2.1rem;padding:0 .4rem .8rem'},campo('Data','data','10rem'),campo('Orixá ou entidade','quem','10rem'),campo('Tipo de prática','tipo','10rem')),[['Oração',5],['Intenção',3],['Agradecimentos',4],['Reflexão',5],['Experiência pessoal',6],['Anotações',4]].map(([t,n],j)=>lin('lilas',t,'b'+j,n))]});
+const DI=[['Pensamentos','terra','Pensa.'],['Reflexões','perivinca','Reflex.'],['Gratidão','amarelo'],['Conquistas','salvia','Conquis.'],['Desafios','coral'],['Memórias','azul'],['Momentos importantes','rosa','Momentos']];
+const NO=[['Pautada','perivinca'],['Pontilhada','azul'],['Em branco','salvia'],['Desenhos','coral'],['Listas','amarelo'],['Ideias','rosa']];
+P.diario=(t,n=0)=>{n=+n||0;const[x,c]=DI[t];return{w:'u',t:x,s:'Diário pessoal · página '+(n+1),c,a:11,l1:nav(q=>'diario/'+t+'/'+q,n,3),k:[mais(g(7,DI.map((d,i)=>pl(d[2]||d[0],'diario/'+i+'/0',c))),'p'),h('section',{cls:'bx cheia c-'+c},h('h2',{},'Data:',mais(inp(F('data'),'Data'),'ct')),h('div',{cls:'co',css:'--s:2rem'},area(F('txt'),8,x)))]}};
+P.notas=(t,n=0)=>{n=+n||0;const[x,c]=NO[t];const corpo=[()=>h('div',{cls:'co',css:'--s:2rem'},area(F('txt'),8,'Anotações')),()=>h('div',{cls:'co',css:'padding-top:.6rem'},area(F('txt'),8,'Anotações','dt')),()=>h('div',{cls:'co'},area(F('txt'),8,'Anotações','')),()=>desenho(F('tr'),c),()=>h('div',{cls:'co',css:'--s:2.2rem'},chs(i=>F('i'+i),i=>F('i'+i+'ok'),30,'Item')),()=>h('div',{cls:'co',css:'padding-top:.6rem'},area(F('txt'),8,'Ideias','dt'))][t]();
+  return{w:'u',t:'Anotações · '+x,s:'Página '+(n+1),c,a:12,l1:nav(q=>'notas/'+t+'/'+q,n,5),k:[mais(g(6,NO.map((d,i)=>pl(d[0],'notas/'+i+'/0',c))),'p'),h('section',{cls:'bx cheia c-'+c},h('h2',{},'Título:',mais(inp(F('tit'),'Título'),'ct')),corpo)]}};
+/* desenho com dedo, mouse ou caneta; guarda traços (não imagem), em milésimos da largura */
+function desenho(r,c){const cv=h('canvas',{ariaLabel:'Área de desenho'}),q=h('div',{cls:'des'},cv),x=cv.getContext('2d');let cor=c,esp=3,at=null;
+  const tr=()=>r.get()||[];
+  const risca=(t,de=0)=>{const w=cv.width/1000,p=t[2];x.strokeStyle=x.fillStyle='#'+COR[t[0]][1];x.lineWidth=t[1]*w;x.lineCap=x.lineJoin='round';x.beginPath();if(p.length<3){x.arc(p[0]*w,p[1]*w,t[1]*w/2,0,7);x.fill();return}x.moveTo(p[de]*w,p[de+1]*w);for(let i=de+2;i<p.length;i+=2)x.lineTo(p[i]*w,p[i+1]*w);x.stroke()};
+  const tudo=()=>{const b=q.getBoundingClientRect(),z=Math.min(devicePixelRatio||1,2);if(!b.width)return;cv.width=b.width*z;cv.height=b.height*z;tr().forEach(t=>COR[t[0]]&&risca(t))};
+  const pt=e=>{const b=cv.getBoundingClientRect();return[Math.round((e.clientX-b.left)*1000/b.width),Math.round((e.clientY-b.top)*1000/b.width)]};
+  cv.onpointerdown=e=>{if(e.button||at)return;try{cv.setPointerCapture(e.pointerId)}catch(_){}at=[cor,esp,pt(e)];at.id=e.pointerId;risca(at)};
+  cv.onpointermove=e=>{if(!at||e.pointerId!==at.id)return;for(const v of e.getCoalescedEvents?.()||[e]){const p=pt(v),l=at[2],n=l.length;if(Math.hypot(p[0]-l[n-2],p[1]-l[n-1])<3)continue;l.push(...p);risca(at,n-2)}};
+  cv.onpointerup=cv.onpointercancel=e=>{if(!at||e.pointerId!==at.id)return;r.set([...tr(),[at[0],at[1],at[2]]]);at=null};
+  const cs=Object.keys(COR).map(k=>{const b=h('button',{type:'button',cls:'cor c-'+k,ariaLabel:'Cor '+k,onclick:()=>{cor=k;cs.forEach(y=>y.classList.toggle('on',y===b))}});b.classList.toggle('on',k===cor);return b});
+  const tam=bt('Traço fino',()=>{esp=esp===3?9:3;tam.textContent=esp===3?'Traço fino':'Traço grosso'});
+  new ResizeObserver(tudo).observe(q);
+  return h('div',{css:'display:flex;flex-direction:column;flex:1'},h('div',{cls:'fer'},cs,tam,bt('Desfazer',()=>{r.set(tr().slice(0,-1));tudo()}),bt('Limpar',()=>{if(tr().length&&confirm('Apagar todo o desenho desta página?')){r.set('');tudo()}})),q)}
+
+/* ---------- montagem ---------- */
+{const m=(c,p)=>'#'+[0,2,4].map(i=>Math.round(parseInt(c.substr(i,2),16)*p+255*(1-p)).toString(16).padStart(2,'0')).join('');
+ document.head.append(h('style',{},Object.entries(COR).map(([k,[b,t]])=>`.c-${k}{--b:#${b};--t:#${t};--bd:${m(b,.55)};--bq:${m(b,.6)};--hd:${m(b,.32)};--bt:${m(b,.45)};--pl:${m(b,.4)};--wk:${m(b,.3)};--tb:${m(b,.42)};--ta:${m(b,.85)};--sf:${m(b,.18)};--sf2:${m(b,.12)}}`).join('')))}
+const ABA=[['Ano','rosa',()=>'ano'],['Mês','azul',()=>'mes/'+ref.getMonth()],['Semana','salvia',()=>'semana/'+iso(seg(ref))+'/0'],['Dia','pessego',()=>'dia/'+iso(ref)],['Metas','coral',()=>'metas'],['Projetos','turquesa',()=>'projetos'],['Hábitos','oliva',()=>'habitos'],['Finanças','amarelo',()=>'financas'],['Saúde','rosa',()=>'saude'],['Estudos','azul',()=>'estudos'],['Fé','lilas',()=>'umbanda'],['Diário','terra',()=>'diario/0/0'],['Notas','perivinca',()=>'notas/0/0']];
+let ref=hoje();                          // data que as abas Mês, Semana e Dia usam: a última visitada
+const LIM={mes:12,plano:12,'habitos-mes':12,orcamento:12,fechamento:12,sono:12,meta:8,projeto:9,espiritual:12,diario:7,notas:6,fe:FE.length};
+function render(mesma){const arg=decodeURIComponent(location.hash.slice(1)).split('/');let n=arg.shift();
+  if(!Object.hasOwn(P,n)){n='capa';arg.length=0}
+  if(n in LIM){arg[0]=Math.min(LIM[n]-1,Math.max(0,parseInt(arg[0])||0))}
+  if(n==='diario'||n==='notas')arg[1]=Math.min(n==='notas'?4:2,Math.max(0,parseInt(arg[1])||0));
+  if(['dia','semana','rastreador'].includes(n)&&!(/^\d{4}-\d\d-\d\d$/.test(arg[0])&&!isNaN(deIso(arg[0]))))arg[0]=iso(hoje());
+  if(n==='semana')arg[1]=Math.min(2,Math.max(0,parseInt(arg[1])||0));
+  if(n==='dia')ref=clamp(deIso(arg[0]));else if(n==='semana'){const s=seg(deIso(arg[0]));if(iso(seg(ref))!==iso(s))ref=clamp(s)}else if(n==='mes'&&ref.getMonth()!==arg[0])ref=arg[0]===hoje().getMonth()&&new Date().getFullYear()===ANO?hoje():D(arg[0],1);
+  modo=medeModo();document.documentElement.className='m-'+modo.replace(' ',' m-');pag=[n,...arg].join('-');const y=scrollY,p=P[n](...arg),bg=p.bg||p.c;
+  const topo=h('div',{cls:'topo',css:'background-image:url(img/'+(p.capa?'capa':bg)+'-topo.webp)'}),pe=h('div',{cls:'pe',css:'background-image:url(img/'+(p.capa?'capa':bg)+'-pe.webp)'});
+  const f=h('main',{cls:'folha c-'+p.c+(p.capa?' capa':'')},topo,pe);
+  if(p.capa)f.append(...p.k);else{const home=pl('Dashboard','painel','','home');home.prepend(svg(EST,'0 0 24 24'));
+    f.append(h('header',{},h('div',{cls:'l1'},home,p.l1),h('div',{cls:'l2'},h('h1',{},p.t),p.l2&&ps(p.l2)),h('p',{cls:'sub'},p.s||'')),h('div',{cls:'cp '+(p.w||'d')},p.k),
+      h('nav',{cls:'tw',ariaLabel:'Abas'},h('div',{cls:'tabs'},ABA.map(([t,c,r],i)=>h('a',{href:'#'+r(),cls:'c-'+c+(p.a===i?' on':''),'aria-current':p.a===i?'page':null},t)))))}
+  document.body.replaceChildren(f);document.title=(p.t?p.t+' · ':'')+'Meu Planner 2027';
+  const ts=[...f.querySelectorAll('textarea')].filter(t=>t.value);ts.forEach(cresce);
+  const on=f.querySelector('.tabs .on'),tb=f.querySelector('.tabs');if(on)tb.scrollLeft=on.offsetLeft-tb.clientWidth/2+on.offsetWidth/2;
+  scrollTo(0,mesma===true?y:0)}
+addEventListener('hashchange',render);
+/* girou o aparelho ou mudou a janela: refaz a página no formato novo, sem interromper quem está escrevendo */
+const escreve=()=>/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)&&document.activeElement.type!=='checkbox';
+let tg;const gira=()=>{clearTimeout(tg);tg=setTimeout(()=>{if(medeModo()!==modo&&!(escreve()&&matchMedia('(pointer:coarse)').matches))render(true)},120)};
+addEventListener('resize',gira);document.addEventListener('focusout',gira);
+document.fonts?.ready.then(()=>document.querySelectorAll('textarea').forEach(t=>t.value&&cresce(t)));
+render();
+</script></body></html>
