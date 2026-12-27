@@ -1,0 +1,88 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Planner 2027">
+<title>Meu Planner 2027</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#3d3346;--soft:#776d80;--line:#ddd6e0;--ac:#7d5a94;--sage:#dce8d8;--rose:#f6dbdc;--lil:#e9dff0}
+@media(prefers-color-scheme:dark){:root{--bg:#1f1b24;--card:#2a2531;--ink:#f0eaf4;--soft:#b7abc0;--line:#463e50;--ac:#c4a2da;--sage:#33463a;--rose:#533a43;--lil:#43354f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:860px;margin:auto;padding:16px}h1,h2{font-family:Georgia,serif;font-weight:400;margin:8px 0}h2{font-size:1.15rem;color:var(--ac)}
+nav,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+button{cursor:pointer}button.on{background:var(--ac);color:var(--card)}
+input[type=text],textarea{width:100%}input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.item{display:flex;gap:8px;align-items:center;margin:6px 0}
+.cal{display:grid;grid-template-columns:38px repeat(7,minmax(0,1fr));gap:4px}
+.cal>*{min-height:62px;padding:4px;text-align:left;font-size:.75rem;overflow:hidden}.cal>b{min-height:0;text-align:center;color:var(--soft)}
+.cal .fer{background:var(--rose)}.cal .cel{background:var(--lil)}.cal .wk{background:var(--sage);text-align:center}
+.firm{background:var(--lil)}small{color:var(--soft)}
+
+main{max-width:1200px}.cal{margin-top:12px}button{min-height:44px}.cal>b{min-height:0}
+.cal>button{min-width:0;overflow-wrap:anywhere}.leg{display:none}
+#v.dia,#v.semana,#v.mais{column-gap:12px;columns:1}#v section{break-inside:avoid}#v>p{column-span:all}
+@media(min-width:700px){#v.dia,#v.semana,#v.mais{columns:2}.cal>*{min-height:86px}}
+@media(min-width:1024px){#v.dia,#v.semana{columns:3}.cal>*{min-height:96px;font-size:.85rem}}
+@media(min-width:700px) and (max-height:900px) and (orientation:landscape){.cal>*{min-height:74px}}
+@media(max-width:599px){main{padding:10px}h1{font-size:1.5rem}
+.cal{grid-template-columns:30px repeat(7,minmax(0,1fr));gap:2px}.cal>*{padding:2px;min-height:48px;text-align:center}.cal>b{min-height:0}
+.cal div{display:none}.leg{display:block}#nav button{flex:1 1 22%;padding:8px 4px}}
+</style></head><body><main>
+<h1 id="t"></h1><nav id="nav"></nav><div id="v"></div></main>
+<script>
+const KEY='planner2027',MES='Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split(' '),
+SEM='Domingo Segunda Terça Quarta Quinta Sexta Sábado'.split(' ');
+const FER={'01-01':'Confraternização','03-26':'Sexta-feira Santa','04-21':'Tiradentes','05-01':'Dia do Trabalho','09-07':'Independência','10-12':'N. Sra. Aparecida','11-02':'Finados','11-15':'República','11-20':'Consciência Negra','12-25':'Natal'};
+const CEL={'01-20':'Oxóssi e Caboclos','02-02':'Iemanjá','04-23':'Ogum','05-13':'Pretos-Velhos','05-24':'Egunitá','05-30':'Obá','06-13':'Exu','06-24':'Xangô','06-29':'Xangô','07-16':'Oxum','07-26':'Nanã','08-15':'Iemanjá','08-16':'Obaluaiê','08-24':'Oxumarê','09-27':'Ibeji e Erês','09-30':'Xangô','10-05':'Ossaim','10-12':'Oxum','11-02':'Omolu e Almas','11-15':'Dia da Umbanda','12-04':'Iansã','12-08':'Oxum','12-25':'Oxalá'};
+const FIRM=[['Ibeji e Erês','Oni Ibejada!','Leveza, alegria e descanso.'],['Pretos-Velhos','Adorei as Almas!','Humildade e escuta.'],['Ogum','Ogunhê!','Coragem e disciplina.'],['Xangô e Iansã','Kaô Kabecilê! Eparrei!','Justiça para decidir, vento para mudar.'],['Oxóssi','Okê Arô!','Foco e gratidão pela fartura.'],['Oxalá','Epa Babá!','Paz no pensamento e no gesto.'],['Iemanjá, Oxum e Nanã','Odoyá! Ora iê iê ô! Saluba!','As águas acolhem, adoçam e ensinam o tempo.']];
+let S={days:{},habits:['Beber água','Movimentar o corpo']};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('Não consegui salvar neste navegador.')}}
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
+function week(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7));return Math.ceil(((t-Date.UTC(t.getUTCFullYear(),0,1))/864e5+1)/7)}
+const clamp=d=>d<new Date(2027,0,1)?new Date(2027,0,1,12):d>new Date(2027,11,31,23)?new Date(2027,11,31,12):d;
+let cur=clamp(new Date()),view='mes';
+const day=k=>S.days[k]||(S.days[k]={tasks:[],pri:['','',''],water:0,h:{}});
+function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+const btn=(t,f,c='')=>el('button',{type:'button',textContent:t,onclick:f,className:c});
+const go=(v,d)=>{view=v;if(d)cur=clamp(d);render()};
+const box=(title,...k)=>el('section',{},el('h2',{textContent:title}),...k);
+function field(obj,key,ph,area){return el(area?'textarea':'input',{...(area?{rows:3}:{type:'text'}),value:obj[key]||'',placeholder:ph,ariaLabel:ph,oninput:e=>{obj[key]=e.target.value;save()}})}
+function tick(on,f){return el('input',{type:'checkbox',checked:!!on,onchange:e=>{f(e.target.checked);save()}})}
+function mes(v){const y=2027,m=cur.getMonth(),g=el('div',{className:'cal'});
+g.append(...['Sem','Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(t=>el('b',{textContent:t})));
+let d=add(new Date(y,m,1,12),-new Date(y,m,1).getDay());
+do{const mon=add(d,1);g.append(btn(week(mon),()=>go('semana',mon),'wk'));
+for(let i=0;i<7;i++,d=add(d,1)){const x=d,md=iso(x).slice(5);
+if(x.getMonth()!==m){g.append(el('span'));continue}
+const b=btn('',()=>go('dia',x),FER[md]?'fer':CEL[md]?'cel':'');b.append(el('strong',{textContent:x.getDate()}),el('div',{textContent:CEL[md]||FER[md]||''}));g.append(b)}
+}while(d.getMonth()===m&&d.getFullYear()===y);
+v.append(g);const p=String(m+1).padStart(2,'0')+'-',ds=[...new Set([...Object.keys(FER),...Object.keys(CEL)])].filter(k=>k.startsWith(p)).sort();
+if(ds.length){const l=box('Datas do mês',...ds.map(k=>el('div',{textContent:k.slice(3)+': '+[FER[k],CEL[k]].filter(Boolean).join(', ')})));l.className='leg';v.append(l)}}
+function semana(v){const s=add(cur,-((cur.getDay()+6)%7));
+for(let i=0;i<7;i++){const d=add(s,i),k=iso(d),o=S.days[k]||{},md=k.slice(5),ok=d.getFullYear()===2027;
+const list=[...(o.pri||[]).filter(Boolean),...(o.tasks||[]).map(t=>(t.ok?'✓ ':'○ ')+t.t)];
+v.append(box(SEM[d.getDay()]+', '+d.getDate()+'/'+(d.getMonth()+1),el('div',{textContent:list.join(' | ')||'Nada anotado ainda.'}),el('small',{textContent:ok?'Firmeza: '+FIRM[d.getDay()][0]+(CEL[md]?' (celebração: '+CEL[md]+')':''):''}),...(ok?[el('div',{},btn('Abrir o dia',()=>go('dia',d)))]:[])))}}
+function dia(v){const k=iso(cur),md=k.slice(5),o=day(k),f=FIRM[cur.getDay()];
+const extra=[FER[md],CEL[md]&&'Celebração: '+CEL[md]].filter(Boolean).join(' | ');if(extra)v.append(el('p',{textContent:extra}));
+const fb=box('Firmeza do dia',el('strong',{textContent:f[0]}),el('div',{textContent:f[1]}),el('small',{textContent:f[2]}));fb.className='firm';v.append(fb);
+v.append(box('Intenção',field(o,'int','Minha intenção para hoje')),box('Três prioridades',...[0,1,2].map(i=>field(o.pri,i,'Prioridade '+(i+1)))));
+const nt=el('input',{type:'text',placeholder:'Nova tarefa',ariaLabel:'Nova tarefa'}),put=()=>{if(nt.value.trim()){o.tasks.push({t:nt.value.trim()});save();render()}};nt.onkeydown=e=>{if(e.key==='Enter')put()};
+v.append(box('Tarefas',...o.tasks.map((t,i)=>el('div',{className:'item'},tick(t.ok,c=>t.ok=c),el('span',{textContent:t.t,style:'flex:1'}),btn('Apagar',()=>{o.tasks.splice(i,1);save();render()}))),el('div',{className:'item'},nt,btn('Adicionar',put))));
+v.append(box('Hábitos',...S.habits.map(h=>el('label',{className:'item'},tick(o.h[h],c=>o.h[h]=c),h))));
+const chips=(key,opts)=>el('div',{className:'row'},...opts.map(x=>btn(x,()=>{o[key]=o[key]===x?'':x;save();render()},o[key]===x?'on':'')));
+v.append(box('Água',el('div',{className:'row'},btn('Menos',()=>{o.water=Math.max(0,o.water-1);save();render()}),el('strong',{textContent:o.water+' copos'}),btn('Mais um copo',()=>{o.water++;save();render()}))),
+box('Como estou',chips('mood',['Ótimo','Bem','Neutro','Cansada','Difícil'])),box('Atividade física',chips('act',['Caminhada','Musculação','Yoga','Dança','Outra','Descanso'])),
+box('Gratidão e anotações',field(o,'grat','Sou grata por...',1),field(o,'note','Anotações',1)))}
+function mais(v){const nh=el('input',{type:'text',placeholder:'Novo hábito',ariaLabel:'Novo hábito'});
+v.append(box('Meus hábitos',...S.habits.map((h,i)=>el('div',{className:'item'},el('span',{textContent:h,style:'flex:1'}),btn('Remover',()=>{S.habits.splice(i,1);save();render()}))),el('div',{className:'item'},nh,btn('Adicionar',()=>{const n=nh.value.trim();if(n&&!S.habits.includes(n)){S.habits.push(n);save();render()}}))));
+const up=el('input',{type:'file',accept:'.json',onchange:async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(!j.days||!Array.isArray(j.habits))throw 0;if(confirm('Substituir os dados atuais pela cópia?')){S=j;save();render()}}catch(x){alert('Esse arquivo não é uma cópia do planner.')}}});
+v.append(box('Cópia de segurança',btn('Baixar cópia',()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),download:'planner2027-copia.json'});a.click()}),el('p',{textContent:'Restaurar uma cópia:'}),up))}
+function render(){const s=add(cur,-((cur.getDay()+6)%7));
+t.textContent=view==='mes'?MES[cur.getMonth()]+' 2027':view==='semana'?'Semana '+week(s):view==='dia'?SEM[cur.getDay()]+', '+cur.getDate()+' de '+MES[cur.getMonth()].toLowerCase():'Ajustes';
+const step=n=>go(view,view==='mes'?new Date(2027,cur.getMonth()+n,1,12):add(cur,view==='semana'?7*n:n));
+nav.replaceChildren(...[['mes','Mês'],['semana','Semana'],['dia','Dia'],['mais','Ajustes']].map(([k,n])=>btn(n,()=>go(k),view===k?'on':'')),...(view==='mais'?[]:[btn('Anterior',()=>step(-1)),btn('Próximo',()=>step(1))]));
+v.replaceChildren();v.className=view;({mes,semana,dia,mais})[view](v)}
+const t=document.getElementById('t'),nav=document.getElementById('nav'),v=document.getElementById('v');render();
+</script></body></html>
